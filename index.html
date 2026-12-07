@@ -125,13 +125,44 @@ canvas.sig{width:100%;height:170px;border:2px dashed #d8c7b2;border-radius:14px;
 .mk.due{box-shadow:0 0 0 3px #fff,0 0 0 6px #b91c1c,0 2px 8px rgba(0,0,0,.5)}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 .mpop b{font-size:16px}.mpop .btn{margin-top:6px;padding:6px 12px;font-size:14px}
+
+/* 1.5.0 คัดกรอง + ตั้งค่า */
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{flex:1 1 0;min-width:64px;border:1.5px solid #eadfd0;background:#fffdfa;border-radius:12px;padding:9px 6px;font-size:15px;cursor:pointer}
+.seg button.on{background:var(--pri-l);border-color:var(--pri);color:var(--pri-d);font-weight:600}
+.seg button.on.bad{background:#fde8e8;border-color:#d64545;color:#9b1c1c}
+.qq{border-top:1px dashed var(--line);padding:10px 0 4px}.qq:first-of-type{border-top:0}
+.qq .t{font-size:16px}
+.sec h3{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.sec h3 .res{margin-left:auto;font-size:13px;font-family:Sarabun,sans-serif;border-radius:999px;padding:2px 10px;font-weight:600}
+.r-ok{background:#e3f5e9;color:#1f6b3a}.r-bad{background:#fde8e8;color:#9b1c1c}.r-wait{background:#f1ece4;color:#8a7a66}
+.steps{display:flex;gap:6px;overflow:auto;padding:4px 0 10px;scrollbar-width:none}
+.steps span{flex:0 0 auto;font-size:13px;border-radius:999px;padding:4px 10px;background:#fff;border:1px solid #eadfd0}
+.steps span.d{background:var(--pri);color:#fff;border-color:var(--pri)}.steps span.x{background:#d64545;color:#fff;border-color:#d64545}
+.timer{display:flex;align-items:center;gap:14px;margin-top:8px}
+.timer .big{font-size:40px;font-family:Mitr,sans-serif;font-weight:500;color:var(--pri-d);min-width:120px}
+.timer button{width:92px;height:92px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--acc),#c8653d);color:#fff;font-size:17px;font-weight:600;box-shadow:0 6px 16px rgba(224,122,79,.35)}
+.auto{background:#f6f1ea;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15px}
+.sumrow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:16px}
+.sumrow:first-child{border-top:0}
+.sw{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px dashed var(--line)}
+.sw:first-of-type{border-top:0}
+.sw .l{flex:1}.sw .l b{display:block;font-size:16px;font-weight:600}.sw .l small{color:var(--mute);font-size:13.5px}
+.tg{flex:0 0 52px;height:30px;border-radius:999px;background:#d9d0c4;position:relative;cursor:pointer;transition:.2s}
+.tg:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
+.tg.on{background:var(--pri)}.tg.on:after{left:25px}
+.pilltag{font-size:12px;border-radius:999px;padding:1px 8px;background:#f1ece4;color:#8a7a66;margin-left:6px;font-weight:400}
+
+details.card summary{cursor:pointer;list-style:none}details.card summary::-webkit-details-marker{display:none}
+.t-late{background:#fde8e8;color:#9b1c1c}
+.sumrow>span:first-child{flex:0 0 auto;margin-right:10px}.sumrow>span:last-child{white-space:normal;max-width:64%;line-height:1.4;text-align:right}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="layer"></div>
 <script>
-var B = {"org":"องค์การบริหารส่วนตำบลป่าสะแก","ver":"1.4.0","adl":[["รับประทานอาหาร",["0 ไม่สามารถตักอาหารเข้าปากได้","1 ตักอาหารเองได้ แต่ต้องมีคนช่วย","2 ตักอาหารและช่วยตัวเองได้เป็นปกติ"]],["ล้างหน้า หวีผม แปรงฟัน โกนหนวด",["0 ต้องการความช่วยเหลือ","1 ทำได้เอง"]],["ลุกนั่งจากที่นอน/เตียงไปเก้าอี้",["0 ไม่สามารถนั่งได้ หรือใช้ 2 คนช่วยยกขึ้น","1 ต้องใช้คน 1 คนแข็งแรง หรือ 2 คนทั่วไปช่วยกันยกขึ้น","2 ต้องการความช่วยเหลือบ้าง ช่วยพยุงเล็กน้อย","3 ทำได้เอง"]],["ใช้ห้องน้ำ",["0 ช่วยตัวเองไม่ได้","1 ทำเองได้บ้าง ต้องการความช่วยเหลือบางสิ่ง","2 ช่วยเหลือตัวเองได้ดี"]],["เคลื่อนที่ภายในห้อง/บ้าน",["0 เคลื่อนที่ไปไหนไม่ได้","1 ใช้รถเข็นให้เคลื่อนที่ได้เอง (ไม่ต้องมีคนเข็นให้)","2 เดินหรือเคลื่อนที่โดยมีคนช่วย","3 เดินหรือเคลื่อนที่ได้เอง"]],["สวมใส่เสื้อผ้า",["0 ต้องมีคนสวมใส่ให้","1 ช่วยตัวเองได้ประมาณร้อยละ 50 ที่เหลือมีคนช่วย","2 ช่วยตัวเองได้ดี"]],["ขึ้นลงบันได 1 ชั้น",["0 ไม่สามารถทำได้","1 ต้องการคนช่วย","2 ช่วยตัวเองได้ดี"]],["อาบน้ำ",["0 ต้องมีคนช่วยหรือทำให้","1 อาบน้ำได้เอง"]],["กลั้นอุจจาระ",["0 กลั้นไม่ได้ หรือต้องการการสวนอุจจาระอยู่เสมอ","1 กลั้นไม่ได้บางครั้ง","2 กลั้นได้เป็นปกติ"]],["กลั้นปัสสาวะ",["0 กลั้นไม่ได้ หรือใส่สายสวนปัสสาวะ แต่ไม่สามารถดูแลเองได้","1 กลั้นได้บางครั้ง","2 กลั้นได้ปกติ"]]]};
+var B = {"org":"องค์การบริหารส่วนตำบลป่าสะแก","ver":"1.5.0","adl":[["รับประทานอาหาร",["0 ไม่สามารถตักอาหารเข้าปากได้","1 ตักอาหารเองได้ แต่ต้องมีคนช่วย","2 ตักอาหารและช่วยตัวเองได้เป็นปกติ"]],["ล้างหน้า หวีผม แปรงฟัน โกนหนวด",["0 ต้องการความช่วยเหลือ","1 ทำได้เอง"]],["ลุกนั่งจากที่นอน/เตียงไปเก้าอี้",["0 ไม่สามารถนั่งได้ หรือใช้ 2 คนช่วยยกขึ้น","1 ต้องใช้คน 1 คนแข็งแรง หรือ 2 คนทั่วไปช่วยกันยกขึ้น","2 ต้องการความช่วยเหลือบ้าง ช่วยพยุงเล็กน้อย","3 ทำได้เอง"]],["ใช้ห้องน้ำ",["0 ช่วยตัวเองไม่ได้","1 ทำเองได้บ้าง ต้องการความช่วยเหลือบางสิ่ง","2 ช่วยเหลือตัวเองได้ดี"]],["เคลื่อนที่ภายในห้อง/บ้าน",["0 เคลื่อนที่ไปไหนไม่ได้","1 ใช้รถเข็นให้เคลื่อนที่ได้เอง (ไม่ต้องมีคนเข็นให้)","2 เดินหรือเคลื่อนที่โดยมีคนช่วย","3 เดินหรือเคลื่อนที่ได้เอง"]],["สวมใส่เสื้อผ้า",["0 ต้องมีคนสวมใส่ให้","1 ช่วยตัวเองได้ประมาณร้อยละ 50 ที่เหลือมีคนช่วย","2 ช่วยตัวเองได้ดี"]],["ขึ้นลงบันได 1 ชั้น",["0 ไม่สามารถทำได้","1 ต้องการคนช่วย","2 ช่วยตัวเองได้ดี"]],["อาบน้ำ",["0 ต้องมีคนช่วยหรือทำให้","1 อาบน้ำได้เอง"]],["กลั้นอุจจาระ",["0 กลั้นไม่ได้ หรือต้องการการสวนอุจจาระอยู่เสมอ","1 กลั้นไม่ได้บางครั้ง","2 กลั้นได้เป็นปกติ"]],["กลั้นปัสสาวะ",["0 กลั้นไม่ได้ หรือใส่สายสวนปัสสาวะ แต่ไม่สามารถดูแลเองได้","1 กลั้นได้บางครั้ง","2 กลั้นได้ปกติ"]]],"topics":[["body","ร่างกาย"],["waist","รอบเอว"],["disease","โรคประจำตัว"],["adl","ADL"],["cog","ความจำ"],["fall","หกล้ม"],["knee","ข้อเข่า"],["oral","ช่องปาก"],["eye","สายตา"],["hear","การได้ยิน"],["urine","กลั้นปัสสาวะ"],["nutri","โภชนาการ"],["dep","ซึมเศร้า"],["tb","วัณโรค"],["cancer","มะเร็งลำไส้"],["behav","พฤติกรรมสุขภาพ"]]};
 /* ================== สถานะหลัก ================== */
 var S = { token: null, me: null, data: null, tab: null, stack: [], online: navigator.onLine, syncing: false, queue: [], lastSync: '', filter: {} };
 var ADL = B.adl;
@@ -236,7 +267,7 @@ function modal(html) { var l = $('layer'); l.innerHTML = '<div class="modal" id=
 function closeModal() { $('layer').innerHTML = ''; }
 function ask(msg, okText, fn, danger) { modal('<p style="font-size:18px">' + msg + '</p><div class="row"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn ' + (danger ? 'danger' : '') + '" id="askOk">' + (okText || 'ตกลง') + '</button></div>'); $('askOk').onclick = function () { closeModal(); fn(); }; }
 function canEdit() { return S.me && (S.me.role === 'admin' || S.me.role === 'cm'); }
-function canVisit() { return S.me && (S.me.role === 'admin' || S.me.role === 'cm' || S.me.role === 'cg'); }
+function canVisit() { return S.me && (S.me.role === 'admin' || S.me.role === 'cm' || S.me.role === 'cg' || S.me.role === 'osm' && F().osmVisit); }
 function person(id) { return (S.data.persons || []).find(function (p) { return p.id === id; }); }
 
 /* ================== สถานะออนไลน์ + คิวส่ง ================== */
@@ -260,7 +291,7 @@ function syncNow() {
   function next(i) {
     if (i >= list.length) return Promise.resolve();
     var q = list[i];
-    return call('submitVisit', q.payload).then(function (r) {
+    return call(q.kind === 'screen' ? 'submitScreen' : 'submitVisit', q.payload).then(function (r) {
       sent++; markSent(q, r); return DB.qDel(q.cid).then(function () { return next(i + 1); });
     }, function (e) {
       if (e.net) return; // เน็ตหลุด หยุดไว้ก่อน ลองใหม่รอบหน้า
@@ -270,12 +301,13 @@ function syncNow() {
   }
   return next(0).then(function () { return loadQueue(); }).then(function () {
     S.syncing = false; drawPill();
-    if (sent) { toast('ส่งบันทึกเยี่ยมแล้ว ' + sent + ' รายการ ✅'); refreshBoot(true); }
-    if (S.tab === 'sent' || S.tab === 'today') render();
+    if (sent) { toast('ส่งข้อมูลแล้ว ' + sent + ' รายการ ✅'); refreshBoot(true); }
+    if ((S.tab === 'sent' || S.tab === 'today' || S.tab === 'screen') && !S.stack.length) render();
   }, function () { S.syncing = false; drawPill(); });
 }
 function markSent(q, r) {
   var p = person(q.pid); if (!p) return;
+  if (q.kind === 'screen') { p.scr = { date: q.payload.date, fy: fyOf(q.payload.date), refer: q.local.refer }; return; }
   p.lastDate = q.payload.date; p.next = q.payload.next; p.nVisits = (p.nVisits || 0) + (r && r.dup ? 0 : 1);
   if (p.d) p.lastV = q.local;
 }
@@ -305,7 +337,7 @@ function openApp(s) {
 function refreshBoot(quiet) {
   return call('boot').then(function (d) {
     S.data = d; S.me = d.me;
-    if (d.meta) { B.org = d.meta.org; ADL = B.adl = d.meta.adl || B.adl; if (window.API_URL) try { localStorage.setItem('pw-meta', JSON.stringify(d.meta)); } catch (e) { } }
+    if (d.meta) { B.org = d.meta.org; ADL = B.adl = d.meta.adl || B.adl; if (d.meta.topics) B.topics = d.meta.topics; if (window.API_URL) try { localStorage.setItem('pw-meta', JSON.stringify(d.meta)); } catch (e) { } }
     DB.set('boot:' + d.me.id, d); DB.set('session', { token: S.token, me: d.me });
     if (d.me.mustChange) return drawChangePin(true);
     if (!quiet || !$('main')) shell(); else if (S.stack.length === 0) render();
@@ -420,22 +452,34 @@ var TABS = {
   cg: [['today', '🏠', 'วันนี้'], ['people', '👥', 'คนที่ดูแล'], ['sent', '📤', 'ที่บันทึก']],
   cm: [['alerts', '🔔', 'ติดตาม'], ['people', '👥', 'ทะเบียน'], ['map', '🗺️', 'แผนที่'], ['stats', '📊', 'ภาพรวม']],
   admin: [['alerts', '🔔', 'ติดตาม'], ['people', '👥', 'ทะเบียน'], ['map', '🗺️', 'แผนที่'], ['stats', '📊', 'ภาพรวม'], ['staff', '🧑‍⚕️', 'ผู้ใช้']],
-  osm: [['people', '👥', 'ทะเบียน']],
+  osm: [['screen', '📋', 'คัดกรอง'], ['today', '🏠', 'วันนี้'], ['people', '👥', 'คนที่ดูแล'], ['sent', '📤', 'ที่บันทึก']],
   exec: [['stats', '📊', 'ภาพรวม']]
 };
+/* แท็บตามบทบาท + สวิตช์ในหน้าตั้งค่า */
+function tabs() {
+  var f = F(), r = S.me.role;
+  return TABS[r].filter(function (t) {
+    if (t[0] === 'map') return f.map;
+    if (t[0] === 'screen') return f.screen;
+    if (r === 'osm' && t[0] === 'today') return f.osmVisit;
+    if (r === 'osm' && t[0] === 'sent') return f.osmVisit || f.screen;
+    return true;
+  });
+}
 function shell() {
   if (S.locked) return;
   var me = S.me;
-  if (!S.tab || !(TABS[me.role].some(function (t) { return t[0] === S.tab; }) || (S.tab === 'migrate' && me.role === 'admin'))) S.tab = TABS[me.role][0][0];
+  var tb = tabs();
+  if (!S.tab || !(tb.some(function (t) { return t[0] === S.tab; }) || ((S.tab === 'migrate' || S.tab === 'settings') && me.role === 'admin'))) S.tab = tb[0][0];
   $('app').innerHTML = '<header class="top"><div class="row"><div class="av">' + (ROLE_AV[me.role] || '🙂') + '</div><div class="who"><b>' + h(me.name) + '</b><small>' + h(me.roleName) + (me.unit ? ' · ' + h(me.unit) : '') + '</small></div>' +
     '<button class="pill" id="pill" onclick="pillInfo()"></button><button class="iconbtn" onclick="menu()">☰</button></div></header><div class="wrap" id="main"></div>' +
-    (TABS[me.role].length > 1 ? '<nav class="tabs"><div class="in" id="tabs"></div></nav>' : '');
+    (tb.length > 1 ? '<nav class="tabs"><div class="in" id="tabs"></div></nav>' : '');
   drawPill(); render();
 }
 function drawTabs() {
   var el = $('tabs'); if (!el) return;
   var alerts = (S.data.alerts || []).filter(function (a) { return a.lvl >= 2 || a.kind === 'รอยืนยัน'; }).length;
-  el.innerHTML = TABS[S.me.role].map(function (t) {
+  el.innerHTML = tabs().map(function (t) {
     var b = t[0] === 'alerts' && alerts ? '<span class="bdg">' + alerts + '</span>' : t[0] === 'sent' && S.queue.length ? '<span class="bdg">' + S.queue.length + '</span>' : '';
     return '<button class="' + (S.tab === t[0] ? 'on' : '') + '" onclick="go(\'' + t[0] + '\')"><span>' + t[1] + '</span>' + t[2] + b + '</button>';
   }).join('');
@@ -447,13 +491,13 @@ function render() {
   if (S.locked) return;
   if (!$('main')) return shell();
   drawTabs();
-  ({ today: vToday, people: vPeople, sent: vSent, alerts: vAlerts, stats: vStats, staff: vStaff, migrate: vMigrate, map: vMap }[S.tab] || vPeople)();
+  ({ today: vToday, people: vPeople, sent: vSent, alerts: vAlerts, stats: vStats, staff: vStaff, migrate: vMigrate, map: vMap, screen: vScreenList, settings: vSettings }[S.tab] || vPeople)();
 }
 function menu() {
   modal('<h3 style="margin-top:0">เมนู</h3>' +
     '<button class="btn ghost block" onclick="closeModal();refreshBoot(false);toast(\'กำลังโหลดข้อมูลล่าสุด\')">🔄 โหลดข้อมูลล่าสุด</button><br>' +
     '<button class="btn ghost block" onclick="closeModal();drawChangePin(false)">🔑 เปลี่ยน PIN</button><br>' +
-    (S.me.role === 'admin' ? '<button class="btn ghost block" onclick="closeModal();go(\'migrate\')">📦 ย้ายข้อมูลจาก AppSheet</button><br>' : '') +
+    (S.me.role === 'admin' ? '<button class="btn ghost block" onclick="closeModal();go(\'settings\')">⚙️ ตั้งค่าระบบ (เปิด/ปิดเมนู)</button><br><button class="btn ghost block" onclick="closeModal();go(\'migrate\')">📦 ย้ายข้อมูลจาก AppSheet</button><br>' : '') +
     '<button class="btn ghost block" onclick="closeModal();logout()">🚪 ออกจากระบบ</button>' +
     (installHtml() ? '<br>' + installHtml() : '') +
     '<p class="note center">ข้อมูลในเครื่องอัปเดต ' + h(S.data && S.data.at || '-') + ' · v' + h(B.ver) + '</p>');
@@ -467,16 +511,16 @@ function pillInfo() {
     '<p class="note">ข้อควรรู้: ถ้ามีรายการค้างส่ง ห้ามล้างข้อมูลเบราว์เซอร์ และควรเปิดหน้านี้ค้างไว้ตั้งแต่ตอนที่ยังมีเน็ต (ถ้าปิดแอปไปแล้ว ต้องรอมีเน็ตจึงเปิดใหม่ได้ แต่รายการที่บันทึกไว้ไม่หาย)</p>');
 }
 function qRow(q) {
-  return '<div class="card"><b>' + h(q.pname) + '</b> <span class="note">' + fd(q.payload.date) + ' ' + h(q.payload.tin) + '</span>' +
+  return '<div class="card"><b>' + h(q.pname) + '</b> <span class="note">' + (q.kind === 'screen' ? '📋 คัดกรอง ' : '🏠 เยี่ยม ') + fd(q.payload.date) + ' ' + h(q.payload.tin || '') + '</span>' +
     (q.err ? '<div class="errbox">ส่งไม่ได้: ' + h(q.err) + '</div><div class="row"><button class="btn sm sec" onclick="retryQ(\'' + q.cid + '\')">ลองส่งอีกครั้ง</button><button class="btn sm danger" onclick="dropQ(\'' + q.cid + '\')">ลบรายการนี้</button></div>' : '<div class="note">⏳ รอส่ง</div>') + '</div>';
 }
 function retryQ(cid) { var q = S.queue.find(function (x) { return x.cid === cid; }); if (!q) return; delete q.err; DB.qPut(q).then(loadQueue).then(function () { closeModal(); syncNow(); }); }
-function dropQ(cid) { ask('ลบบันทึกเยี่ยมที่ยังไม่ได้ส่งนี้ทิ้ง? (กู้คืนไม่ได้)', 'ลบ', function () { DB.qDel(cid).then(loadQueue).then(function () { toast('ลบแล้ว'); render(); }); }, true); }
+function dropQ(cid) { ask('ลบรายการที่ยังไม่ได้ส่งนี้ทิ้ง? (กู้คืนไม่ได้)', 'ลบ', function () { DB.qDel(cid).then(loadQueue).then(function () { toast('ลบแล้ว'); render(); }); }, true); }
 
 /* ================== CG: วันนี้ ================== */
 function dueInfo(p) {
   var t = today();
-  if (S.queue.some(function (q) { return q.pid === p.id; })) return { cls: 'ok', txt: '⏳ บันทึกแล้ว รอส่ง', ord: 9 };
+  if (S.queue.some(function (q) { return q.pid === p.id && q.kind !== 'screen'; })) return { cls: 'ok', txt: '⏳ บันทึกแล้ว รอส่ง', ord: 9 };
   if (!p.next) return { cls: 'due', txt: p.lastDate ? 'ไม่มีวันนัด · เยี่ยมล่าสุด ' + fd(p.lastDate) : 'ยังไม่เคยเยี่ยม', ord: 2 };
   var d = dayDiff(p.next, t);
   if (d < 0) return { cls: 'late', txt: 'เลยนัด ' + (-d) + ' วัน (นัด ' + fd(p.next) + ')', ord: 0 };
@@ -494,7 +538,7 @@ function vToday() {
     '<div class="qs"><div class="q1"><b>' + late + '</b><small>เลยนัด</small></div><div class="q2"><b>' + (now.length - late + soon.length) + '</b><small>ถึงนัดเร็วๆ นี้</small></div><div class="q3"><b>' + S.queue.length + '</b><small>รอส่ง</small></div></div>' +
     '<h2>วันนี้ต้องไปบ้านใคร</h2>' +
     (S.online ? '' : '<div class="warnbox">🟡 ออฟไลน์อยู่ บันทึกได้ตามปกติ ระบบจะส่งให้เมื่อมีสัญญาณ</div>') +
-    (now.length ? now.map(function (x) { return pItem(x.p, x.d); }).join('') : '<div class="card center muted">ไม่มีนัดค้างวันนี้ 👍</div>') +
+    (!(S.data.persons || []).length ? noAssign() : now.length ? now.map(function (x) { return pItem(x.p, x.d); }).join('') : '<div class="card center muted">ไม่มีนัดค้างวันนี้ 👍</div>') +
     (soon.length ? '<h3>นัดใน 7 วันข้างหน้า</h3>' + soon.map(function (x) { return pItem(x.p, x.d); }).join('') : '') +
     (window.API_URL && isStandalone() ? '<p class="note">💡 แตะเปิดแอปสักครั้งตอนมีเน็ต รายชื่อจะอัปเดตลงเครื่อง ไปที่ไม่มีสัญญาณก็เปิดแอปและบันทึกได้</p>' : '<p class="note">💡 ก่อนออกไปพื้นที่ไม่มีสัญญาณ ให้เปิดหน้านี้ค้างไว้ตอนยังมีเน็ต (หรือติดตั้งเป็นแอป จะเปิดได้แม้ไม่มีเน็ต) รายชื่อและค่าครั้งก่อนเก็บอยู่ในเครื่องแล้ว</p>');
 }
@@ -514,7 +558,7 @@ function pItem(p, d) {
 function vPeople() {
   var f = S.filter, opts = S.data.options || {};
   var role = S.me.role;
-  $('main').innerHTML = '<h2>' + (role === 'cg' ? 'คนที่ดูแล' : 'ทะเบียนบุคคล') + '</h2>' +
+  $('main').innerHTML = '<h2>' + (role === 'cg' || role === 'osm' ? 'คนที่ดูแล' : 'ทะเบียนบุคคล') + '</h2>' +
     '<input class="i" id="q" placeholder="🔍 ค้นชื่อ / สกุล / เลขบัตร" value="' + h(f.q || '') + '">' +
     '<div class="grid3" style="margin-top:6px"><select class="i" id="fm"><option value="">ทุกหมู่</option>' + (opts['หมู่'] || []).map(function (m) { return '<option ' + (f.moo === m ? 'selected' : '') + '>' + h(m) + '</option>'; }).join('') + '</select>' +
     '<select class="i" id="fg"><option value="">ทุกกลุ่ม</option>' + ['ติดเตียง', 'ติดบ้าน', 'ติดสังคม', 'ยังไม่ประเมิน'].map(function (g) { return '<option ' + (f.grp === g ? 'selected' : '') + '>' + g + '</option>'; }).join('') + '</select>' +
@@ -536,8 +580,9 @@ function vPeople() {
     });
     var total = list.length;
     list.sort(function (a, b) { return (a.moo - b.moo) || a.name.localeCompare(b.name, 'th'); });
+    if (!(S.data.persons || []).length && (role === 'cg' || role === 'osm')) { $('plist').innerHTML = noAssign(); return; }
     $('plist').innerHTML = '<p class="note">พบ ' + total + ' คน' + (total > 200 ? ' (แสดง 200 คนแรก พิมพ์ค้นเพื่อแคบลง)' : '') + '</p>' +
-      list.slice(0, 200).map(function (p) { return pItem(p, role === 'cg' ? dueInfo(p) : null); }).join('');
+      list.slice(0, 200).map(function (p) { return pItem(p, role === 'cg' || role === 'osm' && F().osmVisit ? dueInfo(p) : role === 'osm' && F().screen ? scrState(p) : null); }).join('');
   };
   ['q', 'fm', 'fg', 'fc'].forEach(function (id) { $(id).oninput = draw; });
   draw();
@@ -550,6 +595,7 @@ function vPerson(id) {
   call('person', { id: id }).then(function (d) {
     if (!$('pv')) return;
     var cur = person(id); if (cur) { Object.assign(cur, { team: d.team, grp: d.grp, adl: d.adl, ok: d.ok, care: d.care, life: d.life }); if (cur.d) { cur.d = d.d; cur.lastV = d.lastV; } }
+    S.scrCache = S.scrCache || {}; S.scrCache[id] = d.screens || [];
     $('pv').innerHTML = personHtml(d, d); $('pvload').remove();
   }, function (e) {
     if ($('pvload')) $('pvload').innerHTML = e.net ? '🟡 ออฟไลน์: แสดงข้อมูลที่เก็บในเครื่อง' : h(e.msg);
@@ -571,11 +617,13 @@ function personHtml(p, full) {
     (d.size ? '<div>ไซซ์ผ้าอ้อม</div><div>' + h(d.size) + '</div>' : '') +
     '<div>ทีมดูแล</div><div>' + team + '</div><div>บ้าน</div><div>' + geo + '</div></div>' +
     '<div class="row" style="margin-top:12px">' + (canVisit() && p.life !== 'เสียชีวิต' ? '<button class="btn" onclick="startVisit(\'' + p.id + '\')">📝 บันทึกเยี่ยม</button>' : '') +
+    (canScreen() && p.life !== 'เสียชีวิต' ? '<button class="btn ' + (canVisit() ? 'sec' : '') + '" onclick="startScreen(\'' + p.id + '\')">📋 คัดกรองประจำปี</button>' : '') +
     ((canEdit() || S.me.role === 'osm' && p.ok !== 'ใช่') && full ? '<button class="btn sec" onclick="push(function(){vEdit(\'' + p.id + '\')})">✏️ แก้ไข</button>' : '') + '</div>' +
     (canEdit() && full ? '<button class="btn ghost block" style="margin-top:8px" onclick="teamModal(\'' + p.id + '\')">👥 มอบหมาย CG / CM / อสม.</button>' : '') + '</div>';
+  html += screenHtml(p, full);
   var vs = full ? full.visits : (p.lastV ? [p.lastV] : []);
   html += '<h3>ประวัติเยี่ยมบ้าน' + (full ? ' (' + (p.nVisits || vs.length) + ' ครั้ง)' : '') + '</h3>';
-  var pend = S.queue.filter(function (q) { return q.pid === p.id; });
+  var pend = S.queue.filter(function (q) { return q.pid === p.id && q.kind !== 'screen'; });
   html += pend.map(function (q) { return '<div class="card"><b>' + fd(q.payload.date) + '</b> <span class="tag t-wait">⏳ รอส่ง</span></div>'; }).join('');
   if (!vs.length && !pend.length) html += '<div class="card muted center">ยังไม่มีบันทึก</div>';
   if (vs.length > 1) html += adlTrend(vs);
@@ -723,8 +771,8 @@ function vVisit() {
     '<div class="card"><h3 style="margin-top:0">📋 ผลประเมินหลังให้การดูแล</h3><div class="chips" id="eval"></div><div class="note" id="evalnote"></div>' +
     '<label class="f">นัดเยี่ยมครั้งถัดไป</label><input class="i" type="date" id="v-next"><div class="note" id="nextnote"></div>' +
     '<label class="f">หมายเหตุ</label><textarea class="i" id="v-note">' + h(V.note) + '</textarea></div>' +
-    '<div class="card"><h3 style="margin-top:0">📷 รูปถ่าย</h3><input type="file" accept="image/*" capture="environment" id="v-photo" class="hide"><button class="btn ghost" onclick="$(\'v-photo\').click()">ถ่ายรูป / เลือกรูป</button><div class="photo" id="phprev"></div>' +
-    '<h3>✍️ ลายเซ็นผู้รับบริการ/ญาติ</h3><canvas class="sig" id="sig"></canvas><div class="row" style="margin-top:6px"><span class="note">เซ็นในกรอบ</span><button class="btn ghost sm" style="flex:0 0 auto" onclick="clearSig()">ล้าง</button></div></div>' +
+    '<div class="card"><h3 style="margin-top:0">📷 รูปถ่าย' + (F().photoReq ? ' <span class="tag t-late">ต้องถ่าย</span>' : '') + '</h3><input type="file" accept="image/*" capture="environment" id="v-photo" class="hide"><button class="btn ghost" onclick="$(\'v-photo\').click()">ถ่ายรูป / เลือกรูป</button><div class="photo" id="phprev"></div>' +
+    (F().sig ? '<h3>✍️ ลายเซ็นผู้รับบริการ/ญาติ</h3><canvas class="sig" id="sig"></canvas><div class="row" style="margin-top:6px"><span class="note">เซ็นในกรอบ</span><button class="btn ghost sm" style="flex:0 0 auto" onclick="clearSig()">ล้าง</button></div>' : '') + '</div>' +
     '<div id="verr"></div><button class="btn block" id="vsave" style="font-size:19px;padding:14px">💾 บันทึก</button>' +
     '<p class="note center">บันทึกได้แม้ไม่มีสัญญาณ ข้อมูลจะเก็บในเครื่องแล้วส่งให้เอง</p>';
   $('main').innerHTML = html;
@@ -739,7 +787,7 @@ function vVisit() {
   var lv = p.lastV || {};
   pick('prob', o['ปัญหาที่พบ'] || [], 'prob', { fixed: ['ไม่พบ'], prev: lv.prob, ph: 'พิมพ์ค้นหา เช่น ปวด, แผล, ความดัน' });
   pick('act', o['กิจกรรมการดูแล'] || [], 'act', { prev: lv.act, ph: 'พิมพ์ค้นหา เช่น นวด, ยา, อาบน้ำ' });
-  drawAdl(); vitals(); sigPad(); gps(false); drawSum();
+  drawAdl(); vitals(); if ($('sig')) sigPad(); else SIG = null; gps(false); drawSum();
   $('vsave').onclick = saveVisit;
 }
 function num(k, label, mode) { return '<div><label class="f">' + label + '</label><input class="i" id="v-' + k + '" inputmode="' + (mode || 'numeric') + '" value="' + h(V[k]) + '"></div>'; }
@@ -894,6 +942,7 @@ function saveVisit() {
   if (!V.sys && !V.pulse && !V.temp && !V.adl.length && !V.act.length) errs.push('กรุณากรอกอย่างน้อย สัญญาณชีพ หรือ ADL หรือกิจกรรมการดูแล');
   if (+V.sys && +V.dia && +V.sys <= +V.dia) errs.push('ความดันบนต้องมากกว่าตัวล่าง');
   if (!V.eval) errs.push('กรุณาเลือกผลประเมินหลังให้การดูแล');
+  if (F().photoReq && !V.photo) errs.push('กรุณาถ่ายรูปตอนเยี่ยม');
   if (V.next && V.next <= V.date) errs.push('วันนัดครั้งถัดไปต้องหลังวันที่เยี่ยม');
   if (errs.length) { $('verr').innerHTML = '<div class="errbox">' + errs.map(h).join('<br>') + '</div>'; return; }
   var px = '', ax = ''; useCount(V.prob, 'prob'); useCount(V.act, 'act');
@@ -906,7 +955,7 @@ function saveVisit() {
   var q = { cid: V.cid, staffId: S.me.id, pid: V.pid, pname: p.name, at: new Date().toISOString(), payload: payload, local: local };
   var b = $('vsave'); busy(b, true, 'กำลังบันทึก');
   DB.qPut(q).then(function () { return DB.del('draft:' + S.me.id + ':' + V.pid); }).then(loadQueue).then(function () {
-    V = null; S.stack = []; S.tab = S.me.role === 'cg' ? 'today' : S.tab;
+    V = null; S.stack = []; S.tab = S.me.role === 'cg' || S.me.role === 'osm' ? 'today' : S.tab;
     toast(S.online ? 'บันทึกแล้ว กำลังส่ง...' : 'บันทึกเก็บในเครื่องแล้ว ⏳ จะส่งเมื่อมีสัญญาณ', 3500);
     render(); syncNow();
   }, function () { busy(b, false); $('verr').innerHTML = '<div class="errbox">บันทึกลงเครื่องไม่ได้ (พื้นที่เต็มหรือเบราว์เซอร์ไม่อนุญาต)</div>'; });
@@ -914,15 +963,17 @@ function saveVisit() {
 
 /* ================== CG: ที่บันทึก ================== */
 function vSent() {
-  var mv = S.data.myVisits || [];
+  var mv = (S.data.myVisits || []).map(function (v) { v.kind = 'v'; return v; }).concat((S.data.myScreens || []).map(function (v) { v.kind = 's'; return v; }))
+    .sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 40);
   $('main').innerHTML = '<h2>รอส่ง (' + S.queue.length + ')</h2>' + (S.queue.length ? S.queue.map(qRow).join('') + '<button class="btn block" onclick="syncNow()">ส่งตอนนี้</button>' : '<div class="card muted center">ไม่มีรายการค้างส่ง ✅</div>') +
-    '<h2>ส่งแล้วล่าสุด</h2>' + (mv.length ? mv.map(function (v) { return '<div class="item" onclick="openPerson(\'' + v.pid + '\')"><div class="m"><b>' + h(v.name) + '</b><small>' + fd(v.date, true) + '</small></div><span class="tag ' + (v.status === 'รอยืนยัน' ? 't-wait' : 't-soc') + '">' + h(v.status === 'รอยืนยัน' ? 'รอ CM ยืนยัน' : 'CM ยืนยันแล้ว') + '</span></div>'; }).join('') : '<div class="card muted center">ยังไม่มี</div>');
+    '<h2>ส่งแล้วล่าสุด</h2>' + (mv.length ? mv.map(function (v) { return '<div class="item" onclick="openPerson(\'' + v.pid + '\')"><div class="m"><b>' + h(v.name) + '</b><small>' + (v.kind === 's' ? '📋 คัดกรอง ' : '🏠 เยี่ยม ') + fd(v.date, true) + '</small></div>' +
+      (v.kind === 's' ? '<span class="tag ' + (v.refer ? 't-late' : 't-soc') + '">' + (v.refer ? 'ต้องส่งต่อ' : 'ปกติ') + '</span>' : '<span class="tag ' + (v.status === 'รอยืนยัน' ? 't-wait' : 't-soc') + '">' + h(v.status === 'รอยืนยัน' ? 'รอ CM ยืนยัน' : 'CM ยืนยันแล้ว') + '</span>') + '</div>'; }).join('') : '<div class="card muted center">ยังไม่มี</div>');
 }
 
 /* ================== CM: ติดตาม ================== */
 function vAlerts() {
   var al = S.data.alerts || [];
-  var groups = [['ค่าแย่ลง', '🔴 ค่าแย่ลง ควรติดตาม'], ['ข้อมูลขัดกัน', '⚠️ ข้อมูลขัดกัน'], ['รอยืนยัน', '🟣 บันทึกเยี่ยมรอยืนยัน'], ['เลยนัดเยี่ยม', '⏰ เลยนัดเยี่ยม']];
+  var groups = [['ค่าแย่ลง', '🔴 ค่าแย่ลง ควรติดตาม'], ['ส่งต่อ', '📋 ผลคัดกรองที่ต้องส่งต่อ'], ['ข้อมูลขัดกัน', '⚠️ ข้อมูลขัดกัน'], ['รอยืนยัน', '🟣 บันทึกเยี่ยมรอยืนยัน'], ['เลยนัดเยี่ยม', '⏰ เลยนัดเยี่ยม']];
   var html = '<h2>ต้องติดตาม</h2>';
   if (!al.length) html += '<div class="card center muted">ไม่มีเรื่องต้องติดตาม 👍</div>';
   groups.forEach(function (g) {
@@ -932,7 +983,8 @@ function vAlerts() {
     if (g[0] === 'รอยืนยัน') html += '<div class="row" style="margin-bottom:8px"><label><input type="checkbox" id="ckall"> เลือกทั้งหมด</label><button class="btn sm" id="cfm">ยืนยันที่เลือก</button></div>';
     html += l.slice(0, 150).map(function (a) {
       return '<div class="item ' + (a.lvl >= 3 ? 'late' : a.lvl >= 1 ? 'due' : '') + '">' + (g[0] === 'รอยืนยัน' ? '<input type="checkbox" class="ck" value="' + h(a.vid) + '" style="flex:0 0 auto;width:22px;height:22px">' : '') +
-        '<div class="m" onclick="openPerson(\'' + a.pid + '\')"><b>' + h(a.name) + '</b><small>' + fdTxt(a.msg) + (a.date ? ' · ' + fd(a.date) : '') + '</small></div></div>';
+        '<div class="m" onclick="openPerson(\'' + a.pid + '\')"><b>' + h(a.name) + '</b><small>' + fdTxt(a.msg) + (a.date && a.kind !== 'ส่งต่อ' ? ' · ' + fd(a.date) : '') + '</small></div>' +
+        (a.kind === 'ส่งต่อ' ? '<button class="btn sm sec" style="flex:0 0 auto" onclick="ackModal(\'' + h(a.sid) + '\',\'' + h(String(a.name).replace(/'/g, '')) + '\')">รับทราบ</button>' : '') + '</div>';
     }).join('') + (l.length > 150 ? '<p class="note">แสดง 150 รายการแรก</p>' : '');
   });
   $('main').innerHTML = html;
@@ -955,6 +1007,7 @@ function vStats() {
   };
   var months = {}; (s.months || []).forEach(function (m) { months[fd(m[0] + '-01').replace(/^1 /, '')] = m[1]; });
   $('main').innerHTML = '<h2>ภาพรวม</h2><div class="stat"><div class="card"><b>' + (s.total || 0) + '</b>คนในทะเบียน</div><div class="card"><b>' + (s.care || 0) + '</b>ได้รับการดูแล</div><div class="card"><b>' + (s.visitsThisMonth || 0) + '</b>เยี่ยมเดือนนี้</div></div>' +
+    (F().screen ? '<div class="stat" style="margin-top:10px"><div class="card"><b>' + (s.screened || 0) + '</b>คัดกรองปีงบ ' + h(s.fy || '') + '</div><div class="card"><b>' + Math.round((s.screened || 0) / Math.max(1, s.total || 0) * 100) + '%</b>ของทะเบียน</div><div class="card"><b>' + (s.refer || 0) + '</b>ต้องส่งต่อ</div></div>' : '') +
     '<h3>กลุ่มตาม ADL</h3><div class="card">' + bars(s.grp || {}, ['ติดเตียง', 'ติดบ้าน', 'ติดสังคม', 'ไม่ระบุ']) + '<p class="note">ไม่ระบุ = ยังไม่เคยประเมิน ADL</p></div>' +
     '<h3>จำนวนเยี่ยมบ้านรายเดือน</h3><div class="card">' + bars(months, Object.keys(months)) + '</div>' +
     '<h3>รายหมู่</h3><div class="card">' + bars(s.moo || {}) + '</div>' +
@@ -1087,10 +1140,409 @@ function vMap() {
   }, function () { $('map').innerHTML = '<div class="errbox" style="margin:16px">เปิดแผนที่ไม่ได้ ต้องมีอินเทอร์เน็ต ลองใหม่เมื่อมีสัญญาณ</div>'; });
 }
 
+/* ================== สวิตช์เปิด/ปิด ================== */
+function F() { return (S.data && S.data.flags) || { map: true, screen: true, osmVisit: false, sig: true, photoReq: false, topics: {}, round: [11, 2] }; }
+function topicOn(t) { return F().topics[t] !== false; }
+function fyOf(ymd) { var y = +String(ymd).slice(0, 4) + 543, m = +String(ymd).slice(5, 7); return m >= 10 ? y + 1 : y; }
+function canScreen() { return F().screen && S.me && ['admin', 'cm', 'cg', 'osm'].indexOf(S.me.role) >= 0; }
+var TOPIC_META = {
+  body: ['📏', 'ร่างกาย', 'น้ำหนัก ส่วนสูง ความดัน น้ำตาล', 'form2 + กรมอนามัย'], waist: ['📐', 'รอบเอว', 'ต้องใช้สายวัด เทียบกับส่วนสูง÷2', 'form2 + กรมอนามัย'],
+  disease: ['🩺', 'โรคประจำตัว', 'เบาหวาน ความดัน หัวใจ ตับ อัมพาต ไขมัน', 'form2 + กรมอนามัย'], adl: ['🧍', 'ADL', '10 ข้อ ดึงผลครั้งก่อนมาให้', 'ทั้งสองแบบ'],
+  cog: ['🧠', 'ความจำ', 'Mini-Cog จำ 3 คำ + วาดนาฬิกา', 'กรมอนามัย'], fall: ['🚶', 'หกล้ม', 'จับเวลาเดิน TUG + เคยหกล้มไหม', 'ทั้งสองแบบ'],
+  knee: ['🦵', 'ข้อเข่า', '4 ข้อ สงสัยข้อเข่าเสื่อม', 'ทั้งสองแบบ'], oral: ['👄', 'ช่องปาก', 'การเคี้ยว ฟัน เหงือก การกลืน', 'ทั้งสองแบบ'],
+  eye: ['👁️', 'สายตา', 'นับนิ้วระยะ 3 เมตร ทีละข้าง', 'ทั้งสองแบบ'], hear: ['👂', 'การได้ยิน', 'ถูนิ้วข้างหู ทีละข้าง', 'กรมอนามัย'],
+  urine: ['🚻', 'กลั้นปัสสาวะ', 'ปัสสาวะเล็ด/กลั้นไม่อยู่', 'กรมอนามัย'], nutri: ['🍚', 'โภชนาการ', '2 ข้อ น้ำหนักลด/กินได้น้อย', 'กรมอนามัย'],
+  dep: ['😔', 'ซึมเศร้า', '2Q', 'ทั้งสองแบบ'], tb: ['🫁', 'วัณโรค', '5 ข้อ', 'form2'], cancer: ['⚠️', 'มะเร็งลำไส้', 'อาการเตือน', 'form2'],
+  behav: ['🚬', 'พฤติกรรมสุขภาพ', 'อาหาร บุหรี่ เหล้า ออกกำลังกาย', 'form2']
+};
+function topicList() { return (B.topics || [['body'], ['waist'], ['disease'], ['adl'], ['cog'], ['fall'], ['knee'], ['oral'], ['eye'], ['hear'], ['urine'], ['nutri'], ['dep'], ['tb'], ['cancer'], ['behav']]).map(function (t) { return t[0]; }).filter(function (t) { return TOPIC_META[t]; }); }
+
+/* ================== ⚙️ ตั้งค่า (ผู้ดูแลระบบ) ================== */
+var FLAG_UI = [['map', '🗺️ แผนที่', 'CM และผู้ดูแลระบบเห็นแท็บแผนที่'], ['screen', '📋 คัดกรองสุขภาพประจำปี', 'อสม./CG/CM บันทึกแบบคัดกรองปีละครั้ง'],
+  ['osmVisit', '🏠 อสม. บันทึกเยี่ยมบ้าน', 'อสม. ใช้หน้าเยี่ยมบ้านแบบเดียวกับ CG (รอ CM ยืนยัน)'], ['sig', '✍️ ลายเซ็นผู้รับบริการ', 'แสดงช่องเซ็นในหน้าบันทึกเยี่ยม'],
+  ['photoReq', '📷 บังคับถ่ายรูปตอนเยี่ยม', 'ไม่ถ่ายรูปจะบันทึกเยี่ยมไม่ได้']];
+function vSettings() {
+  var f = JSON.parse(JSON.stringify(F()));
+  var sw = function (grp, k, on, title, sub, tag) { return '<div class="sw"><div class="l"><b>' + title + (tag ? '<span class="pilltag">' + h(tag) + '</span>' : '') + '</b><small>' + h(sub) + '</small></div><div class="tg ' + (on ? 'on' : '') + '" data-g="' + grp + '" data-k="' + k + '"></div></div>'; };
+  var mon = function (id, v) { return '<select class="i" id="' + id + '">' + TH_M.map(function (m, i) { return '<option value="' + (i + 1) + '" ' + (v === i + 1 ? 'selected' : '') + '>' + m + '</option>'; }).join('') + '</select>'; };
+  $('main').innerHTML = '<h2>⚙️ ตั้งค่าระบบ</h2>' +
+    '<div class="card"><h3 style="margin-top:0">เมนูในแอป</h3>' + FLAG_UI.map(function (x) { return sw('f', x[0], f[x[0]], x[1], x[2]); }).join('') + '</div>' +
+    '<div class="card" id="tcard"><h3 style="margin-top:0">หัวข้อในแบบคัดกรอง</h3><p class="note">ปิดแล้วจะไม่แสดงในหน้าคัดกรอง ผลเก่ายังอยู่ครบ</p>' +
+    topicList().map(function (t) { var m = TOPIC_META[t]; return sw('t', t, f.topics[t] !== false, m[0] + ' ' + m[1], m[2], m[3]); }).join('') + '</div>' +
+    '<div class="card"><h3 style="margin-top:0">รอบคัดกรอง</h3><div class="row"><div><label class="f">เริ่ม</label>' + mon('r0', f.round[0]) + '</div><div><label class="f">สิ้นสุด</label>' + mon('r1', f.round[1]) + '</div></div>' +
+    '<p class="note">ในรอบนี้ หน้า "คัดกรอง" ของ อสม. จะขึ้นรายชื่อคนที่ยังไม่ได้คัดกรองในปีงบประมาณนี้</p></div>' +
+    '<div id="serr"></div><button class="btn block" id="ssave">💾 บันทึกการตั้งค่า</button><p class="note center">มีผลกับทุกคนเมื่อเปิดแอปหรือกด "โหลดข้อมูลล่าสุด" (ต้องมีเน็ต)</p>';
+  [].forEach.call(document.querySelectorAll('.tg'), function (el) {
+    el.onclick = function () {
+      var on = !el.classList.contains('on'); el.classList.toggle('on', on);
+      if (el.dataset.g === 'f') f[el.dataset.k] = on; else f.topics[el.dataset.k] = on;
+      if (el.dataset.k === 'screen' && el.dataset.g === 'f') $('tcard').style.opacity = on ? 1 : .5;
+    };
+  });
+  $('tcard').style.opacity = f.screen ? 1 : .5;
+  $('ssave').onclick = function () {
+    var b = this, flags = {}; FLAG_UI.forEach(function (x) { flags[x[0]] = !!f[x[0]]; });
+    busy(b, true, 'กำลังบันทึก');
+    call('saveFlags', { flags: flags, topics: f.topics, round: [+$('r0').value, +$('r1').value] }).then(function (nf) {
+      busy(b, false); S.data.flags = nf; DB.set('boot:' + S.me.id, S.data); toast('บันทึกการตั้งค่าแล้ว ✅'); shell();
+    }, function (e) { busy(b, false); $('serr').innerHTML = '<div class="errbox">' + h(e.net ? 'ต้องมีเน็ตจึงบันทึกการตั้งค่าได้' : e.msg) + '</div>'; });
+  };
+}
+
+/* ================== 📋 รายชื่อคัดกรองประจำปี ================== */
+function scrState(p) {
+  var fy = (S.data && S.data.fy) || fyOf(today());
+  if (S.queue.some(function (q) { return q.kind === 'screen' && q.pid === p.id; })) return { cls: 'ok', txt: '⏳ คัดกรองแล้ว รอส่ง', ord: 2 };
+  if (p.scr && p.scr.fy === fy) return { cls: 'ok', txt: '✅ คัดกรองแล้ว ' + fd(p.scr.date) + (p.scr.refer ? ' · ต้องส่งต่อ' : ''), ord: 3 };
+  return { cls: 'due', txt: 'ยังไม่คัดกรองปีนี้' + (p.scr ? ' · ครั้งก่อน ' + fd(p.scr.date) : ''), ord: 1 };
+}
+function inRound() { var r = F().round, m = new Date().getMonth() + 1; return r[0] <= r[1] ? m >= r[0] && m <= r[1] : m >= r[0] || m <= r[1]; }
+function vScreenList() {
+  var fy = (S.data && S.data.fy) || fyOf(today()), r = F().round;
+  var list = (S.data.persons || []).filter(function (p) { return p.life !== 'เสียชีวิต'; }).map(function (p) { return { p: p, d: scrState(p) }; });
+  var todo = list.filter(function (x) { return x.d.ord === 1; }), done = list.length - todo.length;
+  list.sort(function (a, b) { return a.d.ord - b.d.ord || (a.p.moo - b.p.moo) || a.p.name.localeCompare(b.p.name, 'th'); });
+  $('main').innerHTML = '<h2>📋 คัดกรองสุขภาพประจำปี ' + fy + '</h2>' +
+    '<div class="note">รอบคัดกรอง ' + TH_M[r[0] - 1] + ' – ' + TH_M[r[1] - 1] + (inRound() ? ' · <b style="color:var(--pri)">อยู่ในรอบตอนนี้</b>' : ' · ตอนนี้นอกรอบ (คัดกรองได้ตามปกติ)') + '</div>' +
+    '<div class="qs"><div class="q2"><b>' + todo.length + '</b><small>ยังไม่คัดกรอง</small></div><div class="q3"><b>' + done + '</b><small>คัดกรองแล้ว</small></div><div><b>' + list.length + '</b><small>ทั้งหมด</small></div></div>' +
+    (S.online ? '' : '<div class="warnbox">🟡 ออฟไลน์อยู่ คัดกรองได้ตามปกติ ระบบจะส่งให้เมื่อมีสัญญาณ</div>') +
+    (list.length ? list.map(function (x) { return scrItem(x.p, x.d); }).join('') : noAssign());
+}
+function noAssign() { return '<div class="card center muted">ยังไม่มีคนที่ได้รับมอบหมายให้ดูแล<br>ติดต่อ CM เพื่อมอบหมายรายชื่อ</div>'; }
+function scrItem(p, d) {
+  var g = { 'ติดเตียง': 'g-bed', 'ติดบ้าน': 'g-home', 'ติดสังคม': 'g-soc' }[p.grp] || '';
+  return '<div class="item ' + d.cls + '"><div class="av ' + g + '" onclick="openPerson(\'' + p.id + '\')">' + faceOf(p) + '</div><div class="m" onclick="openPerson(\'' + p.id + '\')"><b>' + h(p.name) + '</b><small>' +
+    (p.age !== '' ? 'อายุ ' + h(p.age) + ' · ' : '') + 'หมู่ ' + h(p.moo || '-') + '</small><span class="due-txt">' + h(d.txt) + '</span></div>' +
+    (d.ord === 1 ? '<button class="btn sm" style="flex:0 0 auto" onclick="startScreen(\'' + p.id + '\')">คัดกรอง</button>' : '') + '</div>';
+}
+
+/* ================== 📋 แบบคัดกรอง (ทำงานออฟไลน์ได้) ================== */
+var SC = null, SCT = null;
+var YN = ['ไม่มี', 'มี'], YN2 = ['ไม่ใช่', 'ใช่'];
+var Q = {
+  dis: [['dm', 'เบาหวาน'], ['ht', 'ความดันโลหิตสูง'], ['heart', 'โรคหัวใจ'], ['liver', 'โรคตับ'], ['stroke', 'อัมพาต/หลอดเลือดสมอง'], ['fat', 'ไขมันในเลือดสูง']],
+  knee: ['ข้อเข่าฝืดตึงหลังตื่นนอนตอนเช้า (ไม่เกิน 30 นาที)', 'มีเสียงดังกรอบแกรบในข้อเข่าขณะเคลื่อนไหว', 'กดเจ็บที่กระดูกข้อเข่า', 'ข้อเข่าใหญ่ผิดรูป'],
+  oral: ['เคี้ยวอาหารลำบาก หรือเจ็บเวลาเคี้ยว', 'มีฟันโยก ฟันผุ หรือปวดฟัน', 'เหงือกบวม มีเลือดออก หรือมีแผลในปาก', 'กลืนลำบาก หรือสำลักบ่อย', 'ไม่ได้แปรงฟันทุกวัน หรือไม่ได้ตรวจฟันในปีที่ผ่านมา'],
+  nutri: ['น้ำหนักลดลงเกิน 3 กก. ใน 3 เดือน โดยไม่ได้ตั้งใจ', 'เบื่ออาหาร หรือกินได้น้อยลง'],
+  dep: ['2 สัปดาห์ที่ผ่านมา รู้สึกหดหู่ เศร้า หรือท้อแท้สิ้นหวังไหม', '2 สัปดาห์ที่ผ่านมา รู้สึกเบื่อ ทำอะไรก็ไม่เพลิดเพลินไหม'],
+  tb: ['ไอติดต่อกันเกิน 2 สัปดาห์', 'ไอมีเลือดปน', 'น้ำหนักลดผิดปกติโดยไม่ทราบสาเหตุ', 'มีไข้ตอนบ่าย หรือเหงื่อออกมากตอนกลางคืน', 'อยู่บ้านเดียวกับผู้ป่วยวัณโรค'],
+  cancer: ['ถ่ายอุจจาระเป็นเลือด หรือมีมูกเลือด', 'ท้องผูกสลับท้องเสีย', 'ปวดเบ่ง อยากถ่าย แต่ถ่ายไม่สุด', 'อุจจาระลำเล็กลง', 'น้ำหนักลดโดยไม่ทราบสาเหตุ', 'ปวดท้องเรื้อรัง', 'มีประวัติว่าญาติพี่น้องป่วยด้วยโรคมะเร็ง'],
+  exercise: ['ไม่ออกกำลังกาย', 'ออกกำลังกายน้อยกว่าสัปดาห์ละ 3 ครั้ง', 'ออกกำลังกายสัปดาห์ละ 3 ครั้งๆ ละ 30 นาที', 'ออกกำลังกายทุกวัน ครั้งละ 30 นาที']
+};
+function startScreen(pid) {
+  var p = person(pid);
+  if (!p) return toast('ไม่พบข้อมูลในเครื่อง');
+  if (!canScreen()) return toast('เมนูคัดกรองปิดอยู่');
+  DB.get('sdraft:' + S.me.id + ':' + pid).then(function (dr) {
+    if (dr && dr.date >= addDays(today(), -3)) { SC = dr; SC.resumed = true; }
+    else {
+      var last = (S.scrCache && S.scrCache[pid] && S.scrCache[pid][0]) || null, ld = (last && last.d) || {}, lv = p.lastV || {};
+      SC = { pid: pid, cid: uid(), date: today(), d: {}, adl: [], prevAdl: [], photo: '', prevDate: p.scr ? p.scr.date : '' };
+      if (ld.h || lv.h) SC.d.h = String(ld.h || lv.h);
+      Q.dis.forEach(function (x) { if (ld['dis_' + x[0]]) SC.prev = 1; });
+      SC.prevDis = {}; Q.dis.forEach(function (x) { if (ld['dis_' + x[0]] === 'มี') SC.prevDis[x[0]] = 1; });
+      var pa = (lv.adl && lv.adl.length === 10 && lv.adl.every(function (x) { return x !== null && x !== ''; })) ? lv.adl : null;
+      if (pa) { SC.adl = pa.slice(); SC.prevAdl = pa.slice(); }
+    }
+    push(vScreen);
+  });
+}
+function scSave() { if (SC) DB.set('sdraft:' + S.me.id + ':' + SC.pid, SC); }
+function scTopics() { return topicList().filter(function (t) { return topicOn(t) && !(t === 'waist' && topicOn('body')); }); }
+function segQ(t, k, label, opts, badIdx, note) {
+  var v = SC.d[k];
+  return '<div class="qq"><div class="t">' + label + '</div>' + (note ? '<div class="note">' + note + '</div>' : '') + '<div class="seg">' + opts.map(function (o, i) {
+    var on = String(v) === String(o);
+    return '<button type="button" class="' + (on ? 'on' : '') + (on && badIdx && badIdx.indexOf(i) >= 0 ? ' bad' : '') + '" data-t="' + t + '" data-k="' + k + '" data-v="' + h(o) + '">' + h(o) + '</button>';
+  }).join('') + '</div></div>';
+}
+function multiQ(t, k, opts, noneTxt) {
+  var a = SC.d[k] || [];
+  return '<div class="seg" style="flex-direction:column">' + opts.map(function (o) {
+    var on = a.indexOf(o) >= 0;
+    return '<button type="button" style="text-align:left" class="' + (on ? 'on bad' : '') + '" data-t="' + t + '" data-m="' + k + '" data-v="' + h(o) + '">' + (on ? '☑ ' : '☐ ') + h(o) + '</button>';
+  }).join('') + '<button type="button" class="' + (SC.d[k + 'None'] ? 'on' : '') + '" data-t="' + t + '" data-m="' + k + '" data-v="">' + noneTxt + '</button></div>';
+}
+function nIn(t, k, label, mode) { return '<div><label class="f">' + label + '</label><input class="i" data-t="' + t + '" data-n="' + k + '" inputmode="' + (mode || 'numeric') + '" value="' + h(SC.d[k] || '') + '"></div>'; }
+function bmiOf(d) { var w = +d.w, hh = +d.h; return w && hh ? w / Math.pow(hh / 100, 2) : 0; }
+function bmiTxt(b) { return b < 18.5 ? 'ผอม' : b < 23 ? 'ปกติ' : b < 25 ? 'น้ำหนักเกิน' : b < 30 ? 'อ้วน' : 'อ้วนมาก'; }
+function scAge() { var p = person(SC.pid); return p && p.age !== '' ? +p.age : 0; }
+/* ผลรายหัวข้อ: { done, txt, bad, refer } */
+function scEval(t) {
+  var d = SC.d, y = function (k) { return d[k] === 'มี' || d[k] === 'ใช่'; }, ans = function (ks) { return ks.every(function (k) { return d[k]; }); };
+  var R = function (done, txt, bad, refer) { return { done: done, txt: txt, bad: !!bad, refer: refer || '' }; };
+  if (t === 'body') {
+    var b = bmiOf(d), sys = +d.sys, dia = +d.dia, dtx = +d.dtx, out = [], bad = false, ref = [];
+    if (!b && !sys && !dtx) return R(false, 'ยังไม่กรอก');
+    if (b) { out.push('BMI ' + b.toFixed(1) + ' ' + bmiTxt(b)); if (b < 18.5 || b >= 25) bad = true; }
+    if (sys && dia) { if (sys >= 140 || dia >= 90) { bad = true; out.push('ความดันสูง ' + sys + '/' + dia); ref.push('ความดันสูง ' + sys + '/' + dia); } else if (sys < 90 || dia < 60) { bad = true; out.push('ความดันต่ำ ' + sys + '/' + dia); } else out.push('ความดันปกติ'); }
+    if (dtx) { if (dtx >= 200) { bad = true; out.push('น้ำตาลสูง ' + dtx); ref.push('น้ำตาลปลายนิ้วสูง ' + dtx); } else if (dtx < 70) { bad = true; out.push('น้ำตาลต่ำ ' + dtx); ref.push('น้ำตาลต่ำ ' + dtx); } }
+    var age = scAge();
+    if (+d.w && age) { var o = 0.2 * (+d.w - age); if (o < -4) { bad = true; out.push('OSTA ' + o.toFixed(1) + ' เสี่ยงกระดูกพรุนสูง'); ref.push('เสี่ยงกระดูกพรุนสูง'); } else if (o <= -1) out.push('OSTA ' + o.toFixed(1) + ' เสี่ยงกระดูกพรุนปานกลาง'); }
+    return R(true, out.join(' · '), bad, ref.join(', '));
+  }
+  if (t === 'waist') {
+    if (!+d.waist || !+d.h) return R(false, 'ยังไม่กรอก');
+    return +d.waist > +d.h / 2 ? R(true, 'รอบเอวเกิน (' + d.waist + ' > ' + Math.round(d.h / 2) + ' ซม.)', true) : R(true, 'รอบเอวปกติ');
+  }
+  if (t === 'disease') {
+    var ks = Q.dis.map(function (x) { return 'dis_' + x[0]; });
+    if (!ans(ks)) return R(false, 'ยังตอบไม่ครบ');
+    var has = Q.dis.filter(function (x) { return d['dis_' + x[0]] === 'มี'; }).map(function (x) { return x[1]; });
+    var never = Q.dis.filter(function (x) { return d['dis_' + x[0]] === 'ไม่เคยตรวจ'; }).length;
+    var ref2 = [];
+    if (d.dis_dm === 'มี' && d.dmCtl === 'คุมไม่ได้') ref2.push('เบาหวานคุมไม่ได้');
+    if (d.dis_ht === 'มี' && d.htCtl === 'คุมไม่ได้') ref2.push('ความดันคุมไม่ได้');
+    if (has.length && d.treat === 'เคยรักษา ขณะนี้ไม่รักษา/หายาทานเอง') ref2.push('ขาดการรักษา');
+    return R(true, (has.length ? 'มี: ' + has.join(', ') : 'ไม่มีโรค') + (never ? ' · ไม่เคยตรวจ ' + never + ' โรค' : ''), has.length || never, ref2.join(', '));
+  }
+  if (t === 'adl') {
+    if (SC.adl.length !== 10 || SC.adl.some(function (x) { return x === null || x === undefined || x === ''; })) return R(false, 'ยังเลือกไม่ครบ');
+    var s = SC.adl.reduce(function (a, b) { return a + +b; }, 0), g = adlGroup(s), p = person(SC.pid);
+    return R(true, s + '/20 ' + g, s < 12, s < 12 && (!p.grp || p.grp === 'ติดสังคม') ? 'ADL ลดลงเป็น ' + g + ' (' + s + ') ให้ CM ประเมินต่อ' : '');
+  }
+  if (t === 'cog') {
+    if (d.words === undefined || d.clock === undefined) return R(false, 'ยังไม่ทำ');
+    var sc = +d.words + (d.clock === 'ถูกต้อง' ? 2 : 0);
+    return sc < 3 ? R(true, 'ผิดปกติ ' + sc + '/5', true, 'ความจำผิดปกติ ส่งประเมินต่อ (MMSE)') : R(true, 'ปกติ ' + sc + '/5');
+  }
+  if (t === 'fall') {
+    if (!d.fell || (!d.tugNo && !+d.tug)) return R(false, 'ยังไม่ทำ');
+    if (d.tugNo) return R(true, 'เดินไม่ได้/ทดสอบไม่ได้', true);
+    var risk = +d.tug >= 12 || d.fell === 'เคย';
+    return risk ? R(true, 'เสี่ยงหกล้ม (TUG ' + d.tug + ' วิ' + (d.fell === 'เคย' ? ', เคยหกล้ม' : '') + ')', true, 'เสี่ยงหกล้ม') : R(true, 'ไม่เสี่ยง (TUG ' + d.tug + ' วิ)');
+  }
+  if (t === 'knee') {
+    if (!ans(['k1', 'k2', 'k3', 'k4'])) return R(false, 'ยังตอบไม่ครบ');
+    var n = ['k1', 'k2', 'k3', 'k4'].filter(y).length;
+    return n >= 2 ? R(true, 'สงสัยข้อเข่าเสื่อม (' + n + '/4)', true, 'สงสัยข้อเข่าเสื่อม') : R(true, 'ไม่สงสัยข้อเข่าเสื่อม', n > 0);
+  }
+  if (t === 'oral') {
+    if (!ans(['o1', 'o2', 'o3', 'o4', 'o5'])) return R(false, 'ยังตอบไม่ครบ');
+    var n2 = ['o1', 'o2', 'o3', 'o4'].filter(y).length;
+    return n2 ? R(true, 'มีปัญหาสุขภาพช่องปาก', true, 'ส่งทันตบุคลากร') : R(true, y('o5') ? 'ไม่มีปัญหา (แนะนำแปรงฟัน/ตรวจฟัน)' : 'ไม่มีปัญหาสุขภาพช่องปาก', y('o5'));
+  }
+  if (t === 'eye') {
+    if (!ans(['eyeR', 'eyeL'])) return R(false, 'ยังไม่ทำ');
+    var bad2 = d.eyeR === 'ผิดปกติ' || d.eyeL === 'ผิดปกติ';
+    return R(true, 'ตาขวา' + d.eyeR + ' · ตาซ้าย' + d.eyeL, bad2, bad2 ? 'ส่งตรวจสายตา' : '');
+  }
+  if (t === 'hear') {
+    if (!ans(['hearR', 'hearL'])) return R(false, 'ยังไม่ทำ');
+    var bad3 = d.hearR === 'ไม่ได้ยิน' || d.hearL === 'ไม่ได้ยิน';
+    return R(true, 'หูขวา' + d.hearR + ' · หูซ้าย' + d.hearL, bad3, bad3 ? 'ส่งตรวจการได้ยิน' : '');
+  }
+  if (t === 'urine') { if (!d.u1) return R(false, 'ยังไม่ตอบ'); return y('u1') ? R(true, 'มีปัญหากลั้นปัสสาวะ', true, 'กลั้นปัสสาวะไม่อยู่ ส่งพบแพทย์') : R(true, 'ปกติ'); }
+  if (t === 'nutri') { if (!ans(['n1', 'n2'])) return R(false, 'ยังตอบไม่ครบ'); return y('n1') || y('n2') ? R(true, 'เสี่ยงขาดสารอาหาร', true, 'เสี่ยงขาดสารอาหาร ประเมิน MNA') : R(true, 'ปกติ'); }
+  if (t === 'dep') { if (!ans(['q1', 'q2'])) return R(false, 'ยังตอบไม่ครบ'); return y('q1') || y('q2') ? R(true, 'เสี่ยงซึมเศร้า', true, 'เสี่ยงซึมเศร้า ประเมิน 9Q') : R(true, 'ไม่มีภาวะซึมเศร้า'); }
+  if (t === 'tb') {
+    if (!ans(['t1', 't2', 't3', 't4', 't5'])) return R(false, 'ยังตอบไม่ครบ');
+    var n3 = ['t1', 't2', 't3', 't4', 't5'].filter(y).length;
+    return y('t1') || n3 >= 2 ? R(true, 'สงสัยวัณโรค', true, 'สงสัยวัณโรค') : R(true, 'ไม่สงสัยวัณโรค', n3 > 0);
+  }
+  if (t === 'cancer') {
+    var c = d.cancer || [];
+    if (!c.length && !d.cancerNone) return R(false, 'ยังไม่ตอบ');
+    return c.length ? R(true, 'มีอาการเตือน ' + c.length + ' ข้อ', true, 'อาการเตือนมะเร็งลำไส้ ส่งตรวจคัดกรอง') : R(true, 'ปกติ');
+  }
+  if (t === 'behav') {
+    if (!d.smoke || !d.alcohol || !d.exercise || (!(d.food || []).length && !d.foodNone)) return R(false, 'ยังตอบไม่ครบ');
+    var bad4 = d.smoke === 'สูบ' || d.alcohol === 'ดื่ม' || d.exercise === Q.exercise[0];
+    var parts = [d.smoke === 'สูบ' ? 'สูบบุหรี่' : '', d.alcohol === 'ดื่ม' ? 'ดื่มเหล้า' : '', d.exercise === Q.exercise[0] ? 'ไม่ออกกำลังกาย' : '', (d.food || []).length ? 'ชอบ' + d.food.join('/') : ''].filter(Boolean);
+    return R(true, parts.length ? 'ควรปรับ: ' + parts.join(', ') : 'พฤติกรรมดี', bad4);
+  }
+  return R(false, '');
+}
+function scSec(t) {
+  var d = SC.d, m = TOPIC_META[t], html = '';
+  if (t === 'body' || t === 'waist') {
+    var bodyOn = topicOn('body'), waistOn = topicOn('waist');
+    html = '<div class="grid3">' + nIn(t, 'w', 'น้ำหนัก กก.', 'decimal') + nIn(t, 'h', 'ส่วนสูง ซม.', 'decimal') + (waistOn ? nIn(t, 'waist', 'รอบเอว ซม.', 'decimal') : '') +
+      (bodyOn ? nIn(t, 'sys', 'ความดันบน') + nIn(t, 'dia', 'ความดันล่าง') + nIn(t, 'dtx', 'น้ำตาลปลายนิ้ว') + nIn(t, 'pulse', 'ชีพจร/นาที') : '') + '</div><div class="auto" id="auto-body"></div>';
+  } else if (t === 'disease') {
+    html = '<div class="note">ถามว่าหมอเคยบอกว่าเป็นโรคเหล่านี้ไหม' + (SC.prevDis && Object.keys(SC.prevDis).length ? ' · ครั้งก่อนมี: ' + Q.dis.filter(function (x) { return SC.prevDis[x[0]]; }).map(function (x) { return x[1]; }).join(', ') : '') + '</div>' +
+      Q.dis.map(function (x) {
+        var s = segQ(t, 'dis_' + x[0], x[1], ['ไม่มี', 'มี', 'ไม่เคยตรวจ'], [1]);
+        if ((x[0] === 'dm' || x[0] === 'ht') && d['dis_' + x[0]] === 'มี') s += segQ(t, x[0] + 'Ctl', '　↳ ' + x[1] + ' ควบคุมได้ไหม (ดูจากค่าล่าสุดหรือที่หมอบอก)', ['คุมได้', 'คุมไม่ได้', 'ไม่ทราบ'], [1]);
+        return s;
+      }).join('') +
+      (Q.dis.some(function (x) { return d['dis_' + x[0]] === 'มี'; }) ? segQ(t, 'treat', 'การรักษา', ['รับการรักษาอยู่/ปฏิบัติตามที่แพทย์แนะนำ', 'รับการรักษาแต่ไม่สม่ำเสมอ', 'เคยรักษา ขณะนี้ไม่รักษา/หายาทานเอง'], [2]) : '');
+  } else if (t === 'adl') {
+    html = (SC.prevAdl.length ? '<div class="note">เลือกไว้ตามผลเยี่ยมบ้านครั้งก่อน แตะเปลี่ยนเฉพาะข้อที่ต่างไป</div>' : '') +
+      '<button type="button" class="btn ghost sm" data-t="adl" data-all="1" style="margin:6px 0">✓ ทำได้เองทุกข้อ (20 คะแนน)</button>' +
+      ADL.map(function (it, i) {
+        return '<div class="qq"><div class="t">' + (i + 1) + '. ' + h(it[0]) + '</div><div class="seg" style="flex-direction:column">' + it[1].map(function (o, j) {
+          var on = SC.adl[i] !== undefined && SC.adl[i] !== null && SC.adl[i] !== '' && +SC.adl[i] === j;
+          return '<button type="button" style="text-align:left" class="' + (on ? 'on' : '') + '" data-t="adl" data-a="' + i + '" data-v="' + j + '">' + h(o) + '</button>';
+        }).join('') + '</div></div>';
+      }).join('');
+  } else if (t === 'cog') {
+    html = '<div class="note">บอกคำ 3 คำ: <b>หลานสาว · สวรรค์ · ภูเขา</b> ให้จำไว้ แล้วให้วาดนาฬิกาบอกเวลา 11 โมง 10 นาที จากนั้นให้ทวนคำ 3 คำ</div>' +
+      segQ(t, 'words', 'ทวนคำได้กี่คำ', ['0', '1', '2', '3'], [0, 1]) + segQ(t, 'clock', 'วาดนาฬิกา (ตัวเลขครบ เข็มชี้ถูก)', ['ถูกต้อง', 'ไม่ถูกต้อง'], [1]) +
+      '<input type="file" accept="image/*" capture="environment" id="sc-photo" class="hide"><button type="button" class="btn ghost sm" style="margin-top:8px" onclick="$(\'sc-photo\').click()">📷 ถ่ายรูปนาฬิกาที่วาด (ไม่บังคับ)</button><div class="photo" id="sc-phprev">' + (SC.photo ? '<img src="' + SC.photo + '">' : '') + '</div>';
+  } else if (t === 'fall') {
+    html = '<div class="note">ลุกจากเก้าอี้ เดินไป 3 เมตร หมุนตัว แล้วเดินกลับมานั่ง กดเริ่มพร้อมกับบอก "เริ่ม"</div>' + segQ(t, 'tugMode', 'ทดสอบเดินได้ไหม', ['ทดสอบได้', 'เดินไม่ได้'], [1]) +
+      (d.tugNo ? '' : '<div class="timer"><button type="button" id="tugbtn" onclick="tugToggle()">' + (SCT ? '⏹ หยุด' : '▶ เริ่ม') + '</button><div><div class="big" id="tugv">' + (d.tug ? d.tug + ' วิ' : '0.0 วิ') + '</div><div class="note">เกิน 12 วินาที = เสี่ยงหกล้ม · หรือพิมพ์เอง <input class="i" style="width:90px;display:inline-block;padding:4px 8px" data-t="fall" data-n="tug" inputmode="decimal" value="' + h(d.tug || '') + '"></div></div></div>') +
+      segQ(t, 'fell', 'หกล้มใน 6 เดือนที่ผ่านมา', ['ไม่เคย', 'เคย'], [1]);
+  } else if (t === 'knee') {
+    html = Q.knee.map(function (q, i) { return segQ(t, 'k' + (i + 1), (i + 1) + '. ' + q, YN2, [1]); }).join('');
+  } else if (t === 'oral') {
+    html = Q.oral.map(function (q, i) { return segQ(t, 'o' + (i + 1), (i + 1) + '. ' + q, YN, [1]); }).join('');
+  } else if (t === 'eye') {
+    html = segQ(t, 'glasses', 'ใส่แว่นสายตาไหม', ['ไม่ใส่แว่น', 'ใส่แว่น']) + '<div class="note">ให้นับนิ้วมือที่ระยะ 3 เมตร ปิดตาทีละข้าง (ใส่แว่นที่ใช้ประจำ)</div>' +
+      segQ(t, 'eyeR', 'ตาขวา', ['ปกติ', 'ผิดปกติ'], [1]) + segQ(t, 'eyeL', 'ตาซ้าย', ['ปกติ', 'ผิดปกติ'], [1]);
+  } else if (t === 'hear') {
+    html = '<div class="note">ถูนิ้วโป้งกับนิ้วชี้เบา ๆ ห่างจากหูประมาณ 1 คืบ ทีละข้าง โดยไม่ให้เห็นมือ</div>' + segQ(t, 'hearR', 'หูขวา', ['ได้ยิน', 'ไม่ได้ยิน'], [1]) + segQ(t, 'hearL', 'หูซ้าย', ['ได้ยิน', 'ไม่ได้ยิน'], [1]);
+  } else if (t === 'urine') {
+    html = segQ(t, 'u1', 'ปัสสาวะเล็ด หรือกลั้นปัสสาวะไม่อยู่ จนเปียกเปื้อน', YN, [1]);
+  } else if (t === 'nutri') {
+    html = Q.nutri.map(function (q, i) { return segQ(t, 'n' + (i + 1), q, YN2, [1]); }).join('');
+  } else if (t === 'dep') {
+    html = Q.dep.map(function (q, i) { return segQ(t, 'q' + (i + 1), q, YN, [1]); }).join('');
+  } else if (t === 'tb') {
+    html = Q.tb.map(function (q, i) { return segQ(t, 't' + (i + 1), (i + 1) + '. ' + q, YN, [1]); }).join('');
+  } else if (t === 'cancer') {
+    html = '<div class="note">ใน 6 เดือนที่ผ่านมา มีอาการเหล่านี้ไหม (เลือกได้หลายข้อ)</div>' + multiQ(t, 'cancer', Q.cancer, '✓ ไม่มีอาการเหล่านี้');
+  } else if (t === 'behav') {
+    html = '<div class="qq"><div class="t">ชอบอาหารรสไหน (เลือกได้หลายข้อ)</div>' + multiQ(t, 'food', ['หวาน', 'มัน', 'เค็ม'], 'ไม่ชอบทุกข้อ') + '</div>' +
+      segQ(t, 'smoke', 'สูบบุหรี่', ['ไม่สูบ', 'สูบ', 'เคยสูบแต่เลิกแล้ว'], [1]) + segQ(t, 'alcohol', 'ดื่มเหล้า/เครื่องดื่มแอลกอฮอล์', ['ไม่ดื่ม', 'ดื่ม', 'เคยดื่มแต่เลิกแล้ว'], [1]) +
+      '<div class="qq"><div class="t">ออกกำลังกาย</div><div class="seg" style="flex-direction:column">' + Q.exercise.map(function (o, i) { var on = d.exercise === o; return '<button type="button" style="text-align:left" class="' + (on ? 'on' + (i === 0 ? ' bad' : '') : '') + '" data-t="behav" data-k="exercise" data-v="' + h(o) + '">' + h(o) + '</button>'; }).join('') + '</div></div>';
+  }
+  return '<h3>' + m[0] + ' ' + m[1] + ' <span class="res r-wait" id="res-' + t + '"></span></h3>' + html;
+}
+function scSecTitle(t) { return t === 'body' && topicOn('waist') ? 'ร่างกาย' : TOPIC_META[t][1]; }
+function scRefresh(t, full) {
+  if (full && t && $('sec-' + t)) $('sec-' + t).innerHTML = scSec(t);
+  var ts = scTopics();
+  ts.forEach(function (x) {
+    var e = scEval(x), el = $('res-' + x);
+    if (x === 'body' && topicOn('waist')) { var w = scEval('waist'); if (w.done) e = { done: e.done || w.done, txt: [e.done ? e.txt : '', w.txt].filter(Boolean).join(' · '), bad: e.bad || w.bad, refer: e.refer }; }
+    if (el) { el.className = 'res ' + (!e.done ? 'r-wait' : e.bad ? 'r-bad' : 'r-ok'); el.textContent = e.done ? (e.bad ? 'ควรดูแล' : 'ปกติ') : 'ยังไม่ทำ'; }
+  });
+  if ($('auto-body')) {
+    var b = bmiOf(SC.d), age = scAge(), parts = [];
+    if (b) parts.push('BMI <b>' + b.toFixed(1) + '</b> ' + bmiTxt(b));
+    if (+SC.d.h && topicOn('waist')) parts.push('รอบเอวไม่ควรเกิน <b>' + Math.round(SC.d.h / 2) + ' ซม.</b>');
+    if (+SC.d.w && age) { var o = 0.2 * (+SC.d.w - age); parts.push('OSTA <b>' + o.toFixed(1) + '</b> ' + (o < -4 ? 'เสี่ยงกระดูกพรุนสูง' : o <= -1 ? 'เสี่ยงปานกลาง' : 'เสี่ยงต่ำ')); }
+    $('auto-body').innerHTML = parts.length ? parts.join(' · ') + ' <span class="note">(คิดให้อัตโนมัติ)</span>' : '<span class="note">BMI และ OSTA คิดให้อัตโนมัติ</span>';
+  }
+  var all = scAll();
+  $('scsteps').innerHTML = all.list.map(function (x) { return '<span class="' + (x.e.done ? (x.e.bad ? 'x' : 'd') : '') + '" onclick="var e=$(\'sec-' + (x.t === 'waist' && topicOn('body') ? 'body' : x.t) + '\');if(e)e.scrollIntoView({behavior:\'smooth\',block:\'start\'})">' + h(TOPIC_META[x.t][1]) + (x.e.done ? (x.e.bad ? ' !' : ' ✓') : '') + '</span>'; }).join('');
+  $('scsum').innerHTML = all.list.map(function (x) { return '<div class="sumrow"><span>' + TOPIC_META[x.t][0] + ' ' + h(TOPIC_META[x.t][1]) + '</span><span class="tag ' + (!x.e.done ? 'r-wait' : x.e.bad ? 'r-bad' : 'r-ok') + '" style="border-radius:999px;padding:2px 10px;text-align:right">' + h(x.e.done ? x.e.txt : 'ยังไม่ทำ') + '</span></div>'; }).join('') +
+    (all.refer.length ? '<div class="warnbox" style="margin-top:10px"><b>ต้องส่งต่อ/แจ้ง CM</b><br>' + all.refer.map(h).join('<br>') + '</div>' : (all.done ? '<div class="okbox" style="margin-top:10px">ไม่มีรายการที่ต้องส่งต่อ</div>' : ''));
+}
+function scAll() {
+  var ts = topicList().filter(topicOn), list = ts.map(function (t) { return { t: t, e: scEval(t) }; });
+  var refer = list.filter(function (x) { return x.e.done && x.e.refer; }).map(function (x) { return x.e.refer; });
+  return { list: list, refer: refer, done: list.filter(function (x) { return x.e.done; }).length };
+}
+function vScreen() {
+  var p = person(SC.pid), d = p.d || {};
+  var html = '<p><button class="btn ghost sm" onclick="leaveScreen()">‹ กลับ</button></p>' +
+    '<h2 style="margin:6px 0 2px">คัดกรองสุขภาพประจำปี ' + fyOf(SC.date) + '</h2><div class="note">' + faceOf(p) + ' ' + h(p.name) + (p.age !== '' ? ' · ' + h(p.age) + ' ปี' : '') + ' · หมู่ ' + h(p.moo || '-') +
+    (SC.prevDate ? ' · คัดกรองครั้งก่อน ' + fd(SC.prevDate) : '') + '</div>' +
+    (SC.resumed ? '<div class="okbox">เปิดร่างที่กรอกค้างไว้ต่อ</div>' : '') + (d.caution ? '<div class="warnbox">⚠️ ข้อควรระวัง: ' + h(d.caution) + '</div>' : '') +
+    '<div class="steps" id="scsteps"></div>' +
+    scTopics().map(function (t) { return '<div class="card sec" id="sec-' + t + '">' + scSec(t) + '</div>'; }).join('') +
+    '<div class="card"><h3 style="margin-top:0">📋 สรุปผลคัดกรอง</h3><div id="scsum"></div>' +
+    '<label class="f">วันที่คัดกรอง</label><input class="i" type="date" id="sc-date" value="' + h(SC.date) + '" max="' + today() + '"></div>' +
+    '<div id="scerr"></div><button class="btn block" id="scsave" style="font-size:19px;padding:14px">💾 บันทึกผลคัดกรอง</button>' +
+    '<p class="note center">บันทึกได้แม้ไม่มีสัญญาณ ข้อมูลจะเก็บในเครื่องแล้วส่งให้เอง</p>';
+  $('main').innerHTML = html;
+  var main = $('main');
+  main.onclick = function (ev) {
+    var b = ev.target.closest && ev.target.closest('button[data-t]'); if (!b || !SC) return;
+    var t = b.dataset.t;
+    if (b.dataset.all) { SC.adl = ADL.map(function (it) { return it[1].length - 1; }); }
+    else if (b.dataset.a !== undefined) { if (SC.adl.length !== 10) SC.adl = [null, null, null, null, null, null, null, null, null, null]; SC.adl[+b.dataset.a] = +b.dataset.v; }
+    else if (b.dataset.m) {
+      var k = b.dataset.m, v = b.dataset.v, a = SC.d[k] || [];
+      if (!v) { SC.d[k] = []; SC.d[k + 'None'] = !SC.d[k + 'None']; }
+      else { SC.d[k + 'None'] = false; SC.d[k] = a.indexOf(v) >= 0 ? a.filter(function (x) { return x !== v; }) : a.concat([v]); }
+    } else {
+      var k2 = b.dataset.k, v2 = b.dataset.v;
+      if (k2 === 'tugMode') { SC.d.tugMode = v2; SC.d.tugNo = v2 === 'เดินไม่ได้'; if (SC.d.tugNo && SCT) { clearInterval(SCT.iv); SCT = null; } }
+      else SC.d[k2] = SC.d[k2] === v2 ? undefined : v2;
+      if (k2 === 'words') SC.d.words = SC.d.words === undefined ? undefined : +v2;
+    }
+    var y = window.scrollY; scRefresh(t === 'waist' ? 'body' : t, true); window.scrollTo(0, y); scSave();
+  };
+  main.oninput = function (ev) {
+    var el = ev.target; if (!el.dataset || !el.dataset.n || !SC) return;
+    SC.d[el.dataset.n] = el.value.trim(); if (el.dataset.n === 'tug' && $('tugv')) $('tugv').textContent = (el.value || '0') + ' วิ';
+    scRefresh(null, false); scSave();
+  };
+  main.onchange = function (ev) {
+    var el = ev.target;
+    if (el.id === 'sc-date') { SC.date = el.value; scSave(); }
+    if (el.id === 'sc-photo' && el.files[0]) shrink(el.files[0], 1280, 0.7, function (u) { SC.photo = u; $('sc-phprev').innerHTML = '<img src="' + u + '">'; scSave(); });
+  };
+  scRefresh(null, false);
+  $('scsave').onclick = saveScreen;
+}
+function tugToggle() {
+  if (SCT) { clearInterval(SCT.iv); SC.d.tug = ((Date.now() - SCT.t0) / 1000).toFixed(1); SCT = null; scRefresh('fall', true); scSave(); return; }
+  SCT = { t0: Date.now() };
+  $('tugbtn').textContent = '⏹ หยุด';
+  SCT.iv = setInterval(function () { if ($('tugv') && SCT) $('tugv').textContent = ((Date.now() - SCT.t0) / 1000).toFixed(1) + ' วิ'; else if (SCT) { clearInterval(SCT.iv); SCT = null; } }, 100);
+}
+function leaveScreen() { ask('ออกจากแบบคัดกรอง? ข้อมูลที่กรอกจะเก็บเป็นร่างไว้ในเครื่อง กลับมาเปิดต่อได้', 'ออก', function () { if (SCT) { clearInterval(SCT.iv); SCT = null; } back(); }); }
+function saveScreen(ev, force) {
+  var all = scAll(), errs = [];
+  if (!SC.date || SC.date > today()) errs.push('วันที่คัดกรองไม่ถูกต้อง');
+  if (!all.done) errs.push('ยังไม่ได้กรอกหัวข้อไหนเลย');
+  if (+SC.d.sys && +SC.d.dia && +SC.d.sys <= +SC.d.dia) errs.push('ความดันบนต้องมากกว่าตัวล่าง');
+  if (+SC.d.w && (+SC.d.w < 15 || +SC.d.w > 250)) errs.push('น้ำหนักผิดปกติ');
+  if (+SC.d.h && (+SC.d.h < 80 || +SC.d.h > 220)) errs.push('ส่วนสูงผิดปกติ (ใส่เป็นเซนติเมตร)');
+  if (SC.adl.length === 10 && SC.adl.some(function (x) { return x === null || x === undefined || x === ''; })) errs.push('ADL ยังเลือกไม่ครบ 10 ข้อ');
+  if (errs.length) { $('scerr').innerHTML = '<div class="errbox">' + errs.map(h).join('<br>') + '</div>'; return; }
+  var miss = all.list.length - all.done;
+  if (miss && !force) return ask('ยังไม่ได้ทำ ' + miss + ' หัวข้อ (' + all.list.filter(function (x) { return !x.e.done; }).map(function (x) { return TOPIC_META[x.t][1]; }).join(', ') + ') บันทึกเท่าที่มีเลยไหม?', 'บันทึกเท่าที่มี', function () { saveScreen(null, true); });
+  var res = {}; all.list.forEach(function (x) { if (x.e.done) res[x.t] = x.e.txt; });
+  var d = {}; Object.keys(SC.d).forEach(function (k) { if (SC.d[k] !== undefined && SC.d[k] !== '' && k !== 'tugMode') d[k] = SC.d[k]; });
+  if (!topicOn('waist')) delete d.waist;
+  var adlOk = SC.adl.length === 10 && topicOn('adl');
+  var p = person(SC.pid);
+  var payload = { cid: SC.cid, staffId: S.me.id, pid: SC.pid, date: SC.date, d: d, adl: adlOk ? SC.adl : null, res: res, refer: all.refer, photo: SC.photo || '' };
+  var q = { kind: 'screen', cid: SC.cid, staffId: S.me.id, pid: SC.pid, pname: p.name, at: new Date().toISOString(), payload: payload, local: { date: SC.date, refer: all.refer.join(', ') } };
+  var b = $('scsave'); busy(b, true, 'กำลังบันทึก');
+  DB.qPut(q).then(function () { return DB.del('sdraft:' + S.me.id + ':' + SC.pid); }).then(loadQueue).then(function () {
+    SC = null; S.stack = []; if (S.me.role === 'osm' && F().screen) S.tab = 'screen';
+    toast(S.online ? 'บันทึกแล้ว กำลังส่ง...' : 'บันทึกเก็บในเครื่องแล้ว ⏳ จะส่งเมื่อมีสัญญาณ', 3500);
+    render(); syncNow();
+  }, function () { busy(b, false); $('scerr').innerHTML = '<div class="errbox">บันทึกลงเครื่องไม่ได้ (พื้นที่เต็มหรือเบราว์เซอร์ไม่อนุญาต)</div>'; });
+}
+/* ผลคัดกรองในหน้าคน */
+function screenHtml(p, full) {
+  if (!F().screen && !(full && full.screens && full.screens.length)) return '';
+  var list = full ? (full.screens || []) : [];
+  var pend = S.queue.filter(function (q) { return q.kind === 'screen' && q.pid === p.id; });
+  var html = '<h3>คัดกรองสุขภาพประจำปี</h3>';
+  html += pend.map(function (q) { return '<div class="card"><b>' + fd(q.payload.date) + '</b> <span class="tag t-wait">⏳ รอส่ง</span>' + (q.local.refer ? '<div class="warnbox">ต้องส่งต่อ: ' + h(q.local.refer) + '</div>' : '') + '</div>'; }).join('');
+  if (!list.length && !pend.length) html += '<div class="card muted center">' + (full ? 'ยังไม่เคยคัดกรอง' : (p.scr ? 'คัดกรองล่าสุด ' + fd(p.scr.date) + ' (ต่อเน็ตเพื่อดูผล)' : 'ยังไม่มีข้อมูลในเครื่อง')) + '</div>';
+  html += list.slice(0, 5).map(function (s, i) {
+    var rows = topicList().filter(function (t) { return s.res[t]; }).map(function (t) { return '<div class="sumrow"><span>' + TOPIC_META[t][0] + ' ' + h(TOPIC_META[t][1]) + '</span><span style="text-align:right">' + h(s.res[t]) + '</span></div>'; }).join('');
+    var vit = [s.w ? s.w + ' กก.' : '', s.waist ? 'เอว ' + s.waist : '', s.sys ? 'BP ' + s.sys + '/' + s.dia : '', s.dtx ? 'DTX ' + s.dtx : '', s.cog !== '' && s.cog !== undefined ? 'Mini-Cog ' + s.cog + '/5' : '', s.tug ? 'TUG ' + s.tug + (isNaN(s.tug) ? '' : ' วิ') : ''].filter(Boolean).join(' · ');
+    return '<details class="card" ' + (i === 0 ? 'open' : '') + '><summary><b>' + fd(s.date, true) + '</b> <span class="note">ปีงบ ' + h(s.fy) + ' · โดย ' + h(s.by || '-') + '</span>' + (s.src ? ' <span class="tag">' + h(s.src) + '</span>' : '') +
+      (s.refer ? ' <span class="tag t-late">ส่งต่อ</span>' : '') + '</summary>' + (vit ? '<div class="note" style="margin:6px 0">' + h(vit) + '</div>' : '') + rows +
+      (s.refer ? '<div class="warnbox" style="margin-top:8px">ต้องส่งต่อ: ' + h(s.refer) + (s.ack ? '<br><span class="note">จัดการแล้ว: ' + h(s.ack) + '</span>' : '') + '</div>' : '') + '</details>';
+  }).join('');
+  return html;
+}
+function ackModal(sid, name) {
+  modal('<h3 style="margin-top:0">จัดการส่งต่อ: ' + h(name) + '</h3><label class="f">บันทึกสั้น ๆ (ไม่บังคับ)</label><input class="i" id="ack-n" placeholder="เช่น ส่ง รพ.สต. แล้ว / นัดตรวจ 15 ม.ค."><div id="ack-e"></div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn" id="ack-b">✓ รับทราบ/ส่งต่อแล้ว</button></div>');
+  $('ack-b').onclick = function () {
+    var b = this; busy(b, true);
+    call('ackRefer', { id: sid, note: $('ack-n').value }).then(function () { closeModal(); toast('บันทึกแล้ว'); refreshBoot(true); }, function (e) { busy(b, false); $('ack-e').innerHTML = '<div class="errbox">' + h(e.msg) + '</div>'; });
+  };
+}
+
 /* ================== ผู้ดูแลระบบ: ย้ายข้อมูล ================== */
 var SUM_LABEL = { staffNew: 'บุคลากรใหม่', staffOff: '  ในนั้นนำเข้าแบบปิดใช้งาน (ไม่มีเบอร์/เบอร์ซ้ำ)', personsSrc: 'แถวในทะเบียนเดิม', personsNew: 'คนที่จะเพิ่ม', personsMerged: 'แถวซ้ำที่รวมเป็นคนเดียว',
   personsSkip: 'มีในระบบใหม่แล้ว (ข้าม)', noId: 'ไม่มีเลขบัตร', badId: 'เลขบัตรผิด', teamNew: 'การมอบหมายผู้ดูแล', teamUnmatched: 'ชื่อผู้ดูแลที่หาไม่เจอ',
   visitsSrc: 'บันทึกเยี่ยมเดิม', visitsNew: 'บันทึกเยี่ยมที่จะเพิ่ม', visitsSkip: 'มีแล้ว (ข้าม)', visitsNoPerson: 'หาคนไม่เจอ (ไม่นำเข้า)',
+  screensSrc: 'คัดกรองเดิม (form2)', screensNew: 'ผลคัดกรองที่จะเพิ่ม', screensSkip: 'คัดกรองที่มีแล้ว (ข้าม)', screensNoPerson: 'คัดกรองที่หาคนไม่เจอ/ไม่มีวันที่',
   dateFixed: 'วันที่ปี 3109+ ที่แก้', adlSumFixed: 'ผลรวม ADL ที่คำนวณใหม่', houseNoFixed: 'บ้านเลขที่ที่กลายเป็นวันที่ (แก้กลับ)', deadClosed: 'เสียชีวิตแต่ยังดูแล (ปิดสถานะ)', ageFromYear: 'ประมาณปีเกิดจากอายุ' };
 function vMigrate() {
   $('main').innerHTML = '<h2>ย้ายข้อมูลจาก AppSheet</h2><div class="card"><p>อ่านจากชีต AppSheet เดิม (ไม่แก้ไฟล์เดิม) ตั้ง ID ชีตเดิมได้ที่ชีต "ตั้งค่า"</p>' +
