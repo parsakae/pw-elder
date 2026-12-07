@@ -1049,8 +1049,8 @@ function vMap() {
     if (!map) return;
     var L = window.L;
     if (base) map.removeLayer(base);
-    base = MAPV.sat ? L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'ภาพ © Esri' })
-      : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' });
+    base = MAPV.sat ? L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 20, maxNativeZoom: 17, attribution: 'ภาพ © Esri' })
+      : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 20, maxNativeZoom: 19, attribution: '© OpenStreetMap' });
     base.addTo(map);
     if (layer) map.removeLayer(layer);
     layer = L.layerGroup().addTo(map);
@@ -1081,7 +1081,7 @@ function vMap() {
   loadLeaflet().then(function (L) {
     if (!$('map')) return;
     $('map').innerHTML = '';
-    map = L.map('map', { zoomControl: true }).setView([14.857, 99.965], 14);
+    map = L.map('map', { zoomControl: true, maxZoom: 20 }).setView([14.857, 99.965], 14);
     paint(true);
     call('mapVisits', { month: ym }).then(function (r) { visits = r; if ($('map')) paint(false); }, function () { });
   }, function () { $('map').innerHTML = '<div class="errbox" style="margin:16px">เปิดแผนที่ไม่ได้ ต้องมีอินเทอร์เน็ต ลองใหม่เมื่อมีสัญญาณ</div>'; });
