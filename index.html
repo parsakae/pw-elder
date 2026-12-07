@@ -155,6 +155,17 @@ canvas.sig{width:100%;height:170px;border:2px dashed #d8c7b2;border-radius:14px;
 
 details.card summary{cursor:pointer;list-style:none}details.card summary::-webkit-details-marker{display:none}
 .t-late{background:#fde8e8;color:#9b1c1c}
+.sec .qq .t{font-size:17.5px;font-weight:600;line-height:1.45}
+.sec .seg button{font-size:16.5px;padding:12px 8px;min-height:50px;line-height:1.35}
+.sec .seg.col{flex-direction:column}.sec .seg.col button{flex:0 0 auto;text-align:left;padding:12px 14px}
+.cogw{display:flex;gap:8px;margin:10px 0 4px}.cogw b{flex:1;text-align:center;font-size:24px;font-family:Mitr,sans-serif;font-weight:500;background:#fff4ec;border:2px solid #f3d2bd;border-radius:14px;padding:10px 4px;color:#8a3d1c}
+.bigbtn{position:fixed;right:14px;bottom:100px;z-index:6;border:1.5px solid var(--pri);background:#fff;color:var(--pri);border-radius:999px;padding:10px 16px;font-size:16px;font-weight:600;box-shadow:var(--sh)}
+body.bigtxt .sec .qq .t{font-size:21px}
+body.bigtxt .sec .seg button{font-size:20px;padding:15px 10px;min-height:60px}
+body.bigtxt .sec .note,body.bigtxt .sec .auto{font-size:17.5px}
+body.bigtxt .cogw b{font-size:27px;padding:14px 2px;white-space:nowrap}
+body.bigtxt .sec h3{font-size:22px}
+body.bigtxt .bigbtn{background:var(--pri);color:#fff}
 .sumrow>span:first-child{flex:0 0 auto;margin-right:10px}.sumrow>span:last-child{white-space:normal;max-width:64%;line-height:1.4;text-align:right}
 </style>
 </head>
@@ -162,7 +173,7 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 <div id="app"></div>
 <div id="layer"></div>
 <script>
-var B = {"org":"องค์การบริหารส่วนตำบลป่าสะแก","ver":"1.5.0","adl":[["รับประทานอาหาร",["0 ไม่สามารถตักอาหารเข้าปากได้","1 ตักอาหารเองได้ แต่ต้องมีคนช่วย","2 ตักอาหารและช่วยตัวเองได้เป็นปกติ"]],["ล้างหน้า หวีผม แปรงฟัน โกนหนวด",["0 ต้องการความช่วยเหลือ","1 ทำได้เอง"]],["ลุกนั่งจากที่นอน/เตียงไปเก้าอี้",["0 ไม่สามารถนั่งได้ หรือใช้ 2 คนช่วยยกขึ้น","1 ต้องใช้คน 1 คนแข็งแรง หรือ 2 คนทั่วไปช่วยกันยกขึ้น","2 ต้องการความช่วยเหลือบ้าง ช่วยพยุงเล็กน้อย","3 ทำได้เอง"]],["ใช้ห้องน้ำ",["0 ช่วยตัวเองไม่ได้","1 ทำเองได้บ้าง ต้องการความช่วยเหลือบางสิ่ง","2 ช่วยเหลือตัวเองได้ดี"]],["เคลื่อนที่ภายในห้อง/บ้าน",["0 เคลื่อนที่ไปไหนไม่ได้","1 ใช้รถเข็นให้เคลื่อนที่ได้เอง (ไม่ต้องมีคนเข็นให้)","2 เดินหรือเคลื่อนที่โดยมีคนช่วย","3 เดินหรือเคลื่อนที่ได้เอง"]],["สวมใส่เสื้อผ้า",["0 ต้องมีคนสวมใส่ให้","1 ช่วยตัวเองได้ประมาณร้อยละ 50 ที่เหลือมีคนช่วย","2 ช่วยตัวเองได้ดี"]],["ขึ้นลงบันได 1 ชั้น",["0 ไม่สามารถทำได้","1 ต้องการคนช่วย","2 ช่วยตัวเองได้ดี"]],["อาบน้ำ",["0 ต้องมีคนช่วยหรือทำให้","1 อาบน้ำได้เอง"]],["กลั้นอุจจาระ",["0 กลั้นไม่ได้ หรือต้องการการสวนอุจจาระอยู่เสมอ","1 กลั้นไม่ได้บางครั้ง","2 กลั้นได้เป็นปกติ"]],["กลั้นปัสสาวะ",["0 กลั้นไม่ได้ หรือใส่สายสวนปัสสาวะ แต่ไม่สามารถดูแลเองได้","1 กลั้นได้บางครั้ง","2 กลั้นได้ปกติ"]]],"topics":[["body","ร่างกาย"],["waist","รอบเอว"],["disease","โรคประจำตัว"],["adl","ADL"],["cog","ความจำ"],["fall","หกล้ม"],["knee","ข้อเข่า"],["oral","ช่องปาก"],["eye","สายตา"],["hear","การได้ยิน"],["urine","กลั้นปัสสาวะ"],["nutri","โภชนาการ"],["dep","ซึมเศร้า"],["tb","วัณโรค"],["cancer","มะเร็งลำไส้"],["behav","พฤติกรรมสุขภาพ"]]};
+var B = {"org":"องค์การบริหารส่วนตำบลป่าสะแก","ver":"1.5.1","adl":[["รับประทานอาหาร",["0 ไม่สามารถตักอาหารเข้าปากได้","1 ตักอาหารเองได้ แต่ต้องมีคนช่วย","2 ตักอาหารและช่วยตัวเองได้เป็นปกติ"]],["ล้างหน้า หวีผม แปรงฟัน โกนหนวด",["0 ต้องการความช่วยเหลือ","1 ทำได้เอง"]],["ลุกนั่งจากที่นอน/เตียงไปเก้าอี้",["0 ไม่สามารถนั่งได้ หรือใช้ 2 คนช่วยยกขึ้น","1 ต้องใช้คน 1 คนแข็งแรง หรือ 2 คนทั่วไปช่วยกันยกขึ้น","2 ต้องการความช่วยเหลือบ้าง ช่วยพยุงเล็กน้อย","3 ทำได้เอง"]],["ใช้ห้องน้ำ",["0 ช่วยตัวเองไม่ได้","1 ทำเองได้บ้าง ต้องการความช่วยเหลือบางสิ่ง","2 ช่วยเหลือตัวเองได้ดี"]],["เคลื่อนที่ภายในห้อง/บ้าน",["0 เคลื่อนที่ไปไหนไม่ได้","1 ใช้รถเข็นให้เคลื่อนที่ได้เอง (ไม่ต้องมีคนเข็นให้)","2 เดินหรือเคลื่อนที่โดยมีคนช่วย","3 เดินหรือเคลื่อนที่ได้เอง"]],["สวมใส่เสื้อผ้า",["0 ต้องมีคนสวมใส่ให้","1 ช่วยตัวเองได้ประมาณร้อยละ 50 ที่เหลือมีคนช่วย","2 ช่วยตัวเองได้ดี"]],["ขึ้นลงบันได 1 ชั้น",["0 ไม่สามารถทำได้","1 ต้องการคนช่วย","2 ช่วยตัวเองได้ดี"]],["อาบน้ำ",["0 ต้องมีคนช่วยหรือทำให้","1 อาบน้ำได้เอง"]],["กลั้นอุจจาระ",["0 กลั้นไม่ได้ หรือต้องการการสวนอุจจาระอยู่เสมอ","1 กลั้นไม่ได้บางครั้ง","2 กลั้นได้เป็นปกติ"]],["กลั้นปัสสาวะ",["0 กลั้นไม่ได้ หรือใส่สายสวนปัสสาวะ แต่ไม่สามารถดูแลเองได้","1 กลั้นได้บางครั้ง","2 กลั้นได้ปกติ"]]],"topics":[["body","ร่างกาย"],["waist","รอบเอว"],["disease","โรคประจำตัว"],["adl","ADL"],["cog","ความจำ"],["fall","หกล้ม"],["knee","ข้อเข่า"],["oral","ช่องปาก"],["eye","สายตา"],["hear","การได้ยิน"],["urine","กลั้นปัสสาวะ"],["nutri","โภชนาการ"],["dep","ซึมเศร้า"],["tb","วัณโรค"],["cancer","มะเร็งลำไส้"],["behav","พฤติกรรมสุขภาพ"]]};
 /* ================== สถานะหลัก ================== */
 var S = { token: null, me: null, data: null, tab: null, stack: [], online: navigator.onLine, syncing: false, queue: [], lastSync: '', filter: {} };
 var ADL = B.adl;
@@ -1371,13 +1382,13 @@ function scSec(t) {
     html = (SC.prevAdl.length ? '<div class="note">เลือกไว้ตามผลเยี่ยมบ้านครั้งก่อน แตะเปลี่ยนเฉพาะข้อที่ต่างไป</div>' : '') +
       '<button type="button" class="btn ghost sm" data-t="adl" data-all="1" style="margin:6px 0">✓ ทำได้เองทุกข้อ (20 คะแนน)</button>' +
       ADL.map(function (it, i) {
-        return '<div class="qq"><div class="t">' + (i + 1) + '. ' + h(it[0]) + '</div><div class="seg" style="flex-direction:column">' + it[1].map(function (o, j) {
+        return '<div class="qq"><div class="t">' + (i + 1) + '. ' + h(it[0]) + '</div><div class="seg col">' + it[1].map(function (o, j) {
           var on = SC.adl[i] !== undefined && SC.adl[i] !== null && SC.adl[i] !== '' && +SC.adl[i] === j;
-          return '<button type="button" style="text-align:left" class="' + (on ? 'on' : '') + '" data-t="adl" data-a="' + i + '" data-v="' + j + '">' + h(o) + '</button>';
+          return '<button type="button" class="' + (on ? 'on' : '') + '" data-t="adl" data-a="' + i + '" data-v="' + j + '">' + h(o) + '</button>';
         }).join('') + '</div></div>';
       }).join('');
   } else if (t === 'cog') {
-    html = '<div class="note">บอกคำ 3 คำ: <b>หลานสาว · สวรรค์ · ภูเขา</b> ให้จำไว้ แล้วให้วาดนาฬิกาบอกเวลา 11 โมง 10 นาที จากนั้นให้ทวนคำ 3 คำ</div>' +
+    html = '<div class="note">1) บอกคำ 3 คำนี้ให้จำไว้</div><div class="cogw"><b>หลานสาว</b><b>สวรรค์</b><b>ภูเขา</b></div><div class="note">2) ให้วาดนาฬิกาบอกเวลา <b>11 โมง 10 นาที</b> &nbsp;3) ให้ทวนคำ 3 คำ</div>' +
       segQ(t, 'words', 'ทวนคำได้กี่คำ', ['0', '1', '2', '3'], [0, 1]) + segQ(t, 'clock', 'วาดนาฬิกา (ตัวเลขครบ เข็มชี้ถูก)', ['ถูกต้อง', 'ไม่ถูกต้อง'], [1]) +
       '<input type="file" accept="image/*" capture="environment" id="sc-photo" class="hide"><button type="button" class="btn ghost sm" style="margin-top:8px" onclick="$(\'sc-photo\').click()">📷 ถ่ายรูปนาฬิกาที่วาด (ไม่บังคับ)</button><div class="photo" id="sc-phprev">' + (SC.photo ? '<img src="' + SC.photo + '">' : '') + '</div>';
   } else if (t === 'fall') {
@@ -1438,7 +1449,7 @@ function scAll() {
 }
 function vScreen() {
   var p = person(SC.pid), d = p.d || {};
-  var html = '<p><button class="btn ghost sm" onclick="leaveScreen()">‹ กลับ</button></p>' +
+  var html = '<p><button class="btn ghost sm" onclick="leaveScreen()">‹ กลับ</button><button type="button" class="bigbtn" onclick="toggleBig()">🔎 ตัวใหญ่</button></p>' +
     '<h2 style="margin:6px 0 2px">คัดกรองสุขภาพประจำปี ' + fyOf(SC.date) + '</h2><div class="note">' + faceOf(p) + ' ' + h(p.name) + (p.age !== '' ? ' · ' + h(p.age) + ' ปี' : '') + ' · หมู่ ' + h(p.moo || '-') +
     (SC.prevDate ? ' · คัดกรองครั้งก่อน ' + fd(SC.prevDate) : '') + '</div>' +
     (SC.resumed ? '<div class="okbox">เปิดร่างที่กรอกค้างไว้ต่อ</div>' : '') + (d.caution ? '<div class="warnbox">⚠️ ข้อควรระวัง: ' + h(d.caution) + '</div>' : '') +
@@ -1480,6 +1491,8 @@ function vScreen() {
   scRefresh(null, false);
   $('scsave').onclick = saveScreen;
 }
+function toggleBig() { var on = !document.body.classList.contains('bigtxt'); document.body.classList.toggle('bigtxt', on); try { localStorage.setItem('pw-big', on ? '1' : ''); } catch (e) { } }
+try { if (localStorage.getItem('pw-big')) document.body.classList.add('bigtxt'); } catch (e) { }
 function tugToggle() {
   if (SCT) { clearInterval(SCT.iv); SC.d.tug = ((Date.now() - SCT.t0) / 1000).toFixed(1); SCT = null; scRefresh('fall', true); scSave(); return; }
   SCT = { t0: Date.now() };
