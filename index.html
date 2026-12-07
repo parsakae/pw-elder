@@ -110,7 +110,7 @@ canvas.sig{width:100%;height:170px;border:2px dashed #d8c7b2;border-radius:14px;
 <div id="app"></div>
 <div id="layer"></div>
 <script>
-var B = {"org":"องค์การบริหารส่วนตำบลป่าสะแก","ver":"1.2.0","adl":[["รับประทานอาหาร",["0 ไม่สามารถตักอาหารเข้าปากได้","1 ตักอาหารเองได้ แต่ต้องมีคนช่วย","2 ตักอาหารและช่วยตัวเองได้เป็นปกติ"]],["ล้างหน้า หวีผม แปรงฟัน โกนหนวด",["0 ต้องการความช่วยเหลือ","1 ทำได้เอง"]],["ลุกนั่งจากที่นอน/เตียงไปเก้าอี้",["0 ไม่สามารถนั่งได้ หรือใช้ 2 คนช่วยยกขึ้น","1 ต้องใช้คน 1 คนแข็งแรง หรือ 2 คนทั่วไปช่วยกันยกขึ้น","2 ต้องการความช่วยเหลือบ้าง ช่วยพยุงเล็กน้อย","3 ทำได้เอง"]],["ใช้ห้องน้ำ",["0 ช่วยตัวเองไม่ได้","1 ทำเองได้บ้าง ต้องการความช่วยเหลือบางสิ่ง","2 ช่วยเหลือตัวเองได้ดี"]],["เคลื่อนที่ภายในห้อง/บ้าน",["0 เคลื่อนที่ไปไหนไม่ได้","1 ใช้รถเข็นให้เคลื่อนที่ได้เอง (ไม่ต้องมีคนเข็นให้)","2 เดินหรือเคลื่อนที่โดยมีคนช่วย","3 เดินหรือเคลื่อนที่ได้เอง"]],["สวมใส่เสื้อผ้า",["0 ต้องมีคนสวมใส่ให้","1 ช่วยตัวเองได้ประมาณร้อยละ 50 ที่เหลือมีคนช่วย","2 ช่วยตัวเองได้ดี"]],["ขึ้นลงบันได 1 ชั้น",["0 ไม่สามารถทำได้","1 ต้องการคนช่วย","2 ช่วยตัวเองได้ดี"]],["อาบน้ำ",["0 ต้องมีคนช่วยหรือทำให้","1 อาบน้ำได้เอง"]],["กลั้นอุจจาระ",["0 กลั้นไม่ได้ หรือต้องการการสวนอุจจาระอยู่เสมอ","1 กลั้นไม่ได้บางครั้ง","2 กลั้นได้เป็นปกติ"]],["กลั้นปัสสาวะ",["0 กลั้นไม่ได้ หรือใส่สายสวนปัสสาวะ แต่ไม่สามารถดูแลเองได้","1 กลั้นได้บางครั้ง","2 กลั้นได้ปกติ"]]]};
+var B = {"org":"องค์การบริหารส่วนตำบลป่าสะแก","ver":"1.3.0","adl":[["รับประทานอาหาร",["0 ไม่สามารถตักอาหารเข้าปากได้","1 ตักอาหารเองได้ แต่ต้องมีคนช่วย","2 ตักอาหารและช่วยตัวเองได้เป็นปกติ"]],["ล้างหน้า หวีผม แปรงฟัน โกนหนวด",["0 ต้องการความช่วยเหลือ","1 ทำได้เอง"]],["ลุกนั่งจากที่นอน/เตียงไปเก้าอี้",["0 ไม่สามารถนั่งได้ หรือใช้ 2 คนช่วยยกขึ้น","1 ต้องใช้คน 1 คนแข็งแรง หรือ 2 คนทั่วไปช่วยกันยกขึ้น","2 ต้องการความช่วยเหลือบ้าง ช่วยพยุงเล็กน้อย","3 ทำได้เอง"]],["ใช้ห้องน้ำ",["0 ช่วยตัวเองไม่ได้","1 ทำเองได้บ้าง ต้องการความช่วยเหลือบางสิ่ง","2 ช่วยเหลือตัวเองได้ดี"]],["เคลื่อนที่ภายในห้อง/บ้าน",["0 เคลื่อนที่ไปไหนไม่ได้","1 ใช้รถเข็นให้เคลื่อนที่ได้เอง (ไม่ต้องมีคนเข็นให้)","2 เดินหรือเคลื่อนที่โดยมีคนช่วย","3 เดินหรือเคลื่อนที่ได้เอง"]],["สวมใส่เสื้อผ้า",["0 ต้องมีคนสวมใส่ให้","1 ช่วยตัวเองได้ประมาณร้อยละ 50 ที่เหลือมีคนช่วย","2 ช่วยตัวเองได้ดี"]],["ขึ้นลงบันได 1 ชั้น",["0 ไม่สามารถทำได้","1 ต้องการคนช่วย","2 ช่วยตัวเองได้ดี"]],["อาบน้ำ",["0 ต้องมีคนช่วยหรือทำให้","1 อาบน้ำได้เอง"]],["กลั้นอุจจาระ",["0 กลั้นไม่ได้ หรือต้องการการสวนอุจจาระอยู่เสมอ","1 กลั้นไม่ได้บางครั้ง","2 กลั้นได้เป็นปกติ"]],["กลั้นปัสสาวะ",["0 กลั้นไม่ได้ หรือใส่สายสวนปัสสาวะ แต่ไม่สามารถดูแลเองได้","1 กลั้นได้บางครั้ง","2 กลั้นได้ปกติ"]]]};
 /* ================== สถานะหลัก ================== */
 var S = { token: null, me: null, data: null, tab: null, stack: [], online: navigator.onLine, syncing: false, queue: [], lastSync: '', filter: {} };
 var ADL = B.adl;
@@ -129,7 +129,7 @@ var DB = (function () {
     });
     return dbp;
   }
-  function tx(store, mode, fn) { return open().then(function (d) { return new Promise(function (res, rej) { var t = d.transaction(store, mode), s = t.objectStore(store), out = fn(s); t.oncomplete = function () { res(out && out.result !== undefined ? out.result : out); }; t.onerror = function () { rej(t.error); }; }); }); }
+  function tx(store, mode, fn) { return open().then(function (d) { return new Promise(function (res, rej) { var t = d.transaction(store, mode), s = t.objectStore(store), out = fn(s); t.oncomplete = function () { res(out && typeof out === 'object' && 'readyState' in out ? out.result : out); }; t.onerror = function () { rej(t.error); }; }); }); }
   return {
     get: function (k) { return tx('kv', 'readonly', function (s) { return s.get(k); }); },
     set: function (k, v) { return tx('kv', 'readwrite', function (s) { s.put(v, k); }); },
@@ -264,6 +264,14 @@ function start() {
   DB.get('session').then(function (s) {
     if (!s || !s.token) return drawLogin();
     S.token = s.token; S.me = s.me;
+    return LOCK.get().then(function (lk) {
+      if (LOCK.ok() && !lk) { logoutLocal('อัปเดตความปลอดภัย กรุณาเข้าระบบอีกครั้ง'); return; }
+      if (lk && !S.unlocked) { drawLock(lk, s.me); return; }
+      return openApp(s);
+    });
+  }).catch(function () { drawLogin(); });
+}
+function openApp(s) {
     return DB.get('boot:' + s.me.id).then(function (b) {
       if (b) { S.data = b; S.me = b.me; }
       return loadQueue();
@@ -272,7 +280,6 @@ function start() {
       else $('app').innerHTML = '<div class="login"><p class="center"><span class="spin"></span> กำลังโหลดข้อมูล</p></div>';
       return refreshBoot(!!S.data);
     });
-  }).catch(function () { drawLogin(); });
 }
 function refreshBoot(quiet) {
   return call('boot').then(function (d) {
@@ -299,12 +306,14 @@ function drawLogin(msg) {
 }
 function doLogin() {
   var b = $('lbtn'); busy(b, true, 'กำลังตรวจสอบ');
-  call('login', { phone: $('lp').value, pin: $('lpin').value }).then(function (r) {
-    S.token = r.token; S.me = null;
-    return DB.set('session', { token: r.token, me: {} }).then(function () { return refreshBoot(false); });
+  var pin = $('lpin').value;
+  call('login', { phone: $('lp').value, pin: pin }).then(function (r) {
+    S.token = r.token; S.me = null; S.unlocked = true;
+    return LOCK.save(pin).then(function () { return DB.set('session', { token: r.token, me: {} }); }).then(function () { return refreshBoot(false); });
   }, function (e) { busy(b, false); $('lerr').innerHTML = '<div class="errbox">' + h(e.msg) + '</div>'; });
 }
 function drawChangePin(forced) {
+  if (S.locked) return;
   $('app').innerHTML = '<div class="login"><h1>ตั้ง PIN ใหม่</h1>' + (forced ? '<div class="warnbox">เข้าระบบครั้งแรกด้วย PIN ชั่วคราว กรุณาตั้ง PIN ของตัวเอง</div>' : '') +
     '<div class="card"><label class="f">PIN เดิม / PIN ชั่วคราว</label><input class="i" id="po" type="password" inputmode="numeric" maxlength="6">' +
     '<label class="f">PIN ใหม่ 6 หลัก</label><input class="i" id="pn" type="password" inputmode="numeric" maxlength="6">' +
@@ -313,7 +322,8 @@ function drawChangePin(forced) {
   $('pbtn').onclick = function () {
     if ($('pn').value !== $('pn2').value) { $('perr').innerHTML = '<div class="errbox">PIN ใหม่ทั้งสองช่องไม่ตรงกัน</div>'; return; }
     var b = $('pbtn'); busy(b, true);
-    call('changePin', { oldPin: $('po').value, pin: $('pn').value }).then(function () { toast('ตั้ง PIN ใหม่แล้ว'); S.me.mustChange = false; refreshBoot(false); },
+    var np = $('pn').value;
+    call('changePin', { oldPin: $('po').value, pin: np }).then(function () { return LOCK.save(np); }).then(function () { toast('ตั้ง PIN ใหม่แล้ว'); S.me.mustChange = false; refreshBoot(false); },
       function (e) { busy(b, false); $('perr').innerHTML = '<div class="errbox">' + h(e.msg) + '</div>'; });
   };
 }
@@ -324,10 +334,65 @@ function logout() {
   else ask('ออกจากระบบ?', 'ออกจากระบบ', go);
 }
 function logoutLocal(msg) {
-  var id = S.me && S.me.id; S.token = null; S.data = null; S.stack = [];
-  DB.del('session'); if (id) DB.del('boot:' + id);
+  var id = S.me && S.me.id; S.token = null; S.data = null; S.stack = []; S.unlocked = false; S.locked = false;
+  DB.del('session'); DB.del('lock'); closeModal(); if (id) DB.del('boot:' + id);
   drawLogin(msg);
 }
+
+/* ================== ล็อกแอปด้วย PIN (ใช้ได้แม้ไม่มีเน็ต) ==================
+   เก็บเฉพาะค่าแฮช PBKDF2 ของ PIN ไว้ในเครื่อง ไม่เก็บ PIN จริง
+   เปิดแอปใหม่ หรือสลับไปแอปอื่นเกิน LOCK_AFTER นาที ต้องใส่ PIN · ผิดครบ LOCK_MAX ครั้ง = ออกจากระบบ */
+var LOCK_AFTER = 1, LOCK_MAX = 5, HIDDEN_AT = 0;
+var LOCK = {
+  ok: function () { return !!(window.crypto && crypto.subtle && window.TextEncoder); },
+  get: function () { return LOCK.ok() ? DB.get('lock') : Promise.resolve(null); },
+  hash: function (pin, salt) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(String(pin)), 'PBKDF2', false, ['deriveBits']).then(function (k) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 150000, hash: 'SHA-256' }, k, 256);
+    }).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); });
+  },
+  save: function (pin) {
+    if (!LOCK.ok()) return Promise.resolve();
+    var salt = uid() + uid();
+    return LOCK.hash(pin, salt).then(function (hx) { return DB.set('lock', { salt: salt, hash: hx, fails: 0 }); });
+  }
+};
+function drawLock(lk, me, msg) {
+  S.unlocked = false; S.locked = true; closeModal();
+  var nm = me && me.name ? String(me.name).replace(/^(นาย|นางสาว|นาง|น\.ส\.)\s*/, '').split(/\s+/)[0] : '';
+  var left = LOCK_MAX - (lk.fails || 0);
+  $('app').innerHTML = '<div class="lphoto"></div><div class="login"><h1>🔒 แอปถูกล็อก</h1><p class="org">' + (nm ? 'สวัสดีคุณ' + h(nm) + ' ' : '') + 'ใส่ PIN เพื่อใช้งานต่อ</p>' +
+    (msg ? '<div class="warnbox">' + h(msg) + '</div>' : '') +
+    '<div class="card"><label class="f">🔒 PIN 6 หลัก</label><input class="i" id="ukpin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="••••••">' +
+    '<div id="ukerr">' + ((lk.fails || 0) ? '<div class="errbox">PIN ไม่ถูกต้อง ใส่ได้อีก ' + left + ' ครั้ง</div>' : '') + '</div>' +
+    '<button class="btn acc block" style="margin-top:16px" id="ukbtn">ปลดล็อก</button></div>' +
+    '<p class="center note">ใช้ PIN เดียวกับตอนเข้าระบบ · ใช้ได้แม้ไม่มีเน็ต<br><a href="#" id="ukout">ลืม PIN / ไม่ใช่ฉัน เข้าระบบใหม่</a></p></div>';
+  var go = function () {
+    var b = $('ukbtn'), pin = $('ukpin').value; if (!pin) return;
+    busy(b, true, 'กำลังตรวจสอบ');
+    LOCK.hash(pin, lk.salt).then(function (hx) {
+      if (hx === lk.hash) {
+        lk.fails = 0; S.unlocked = true; S.locked = false;
+        return DB.set('lock', lk).then(function () { return DB.get('session'); }).then(function (s) { return s ? openApp(s) : drawLogin(); });
+      }
+      lk.fails = (lk.fails || 0) + 1;
+      if (lk.fails >= LOCK_MAX) { logoutLocal('ใส่ PIN ผิดครบ ' + LOCK_MAX + ' ครั้ง ออกจากระบบแล้ว กรุณาเข้าระบบใหม่ (ต้องมีเน็ต) บันทึกที่ค้างส่งยังอยู่ในเครื่อง'); return; }
+      return DB.set('lock', lk).then(function () { drawLock(lk, me); });
+    });
+  };
+  $('ukbtn').onclick = go;
+  $('ukpin').onkeydown = function (e) { if (e.key === 'Enter') go(); };
+  $('ukout').onclick = function (e) { e.preventDefault(); ask('ออกจากระบบแล้วเข้าใหม่ด้วยเบอร์โทร + PIN (ต้องมีเน็ต)<br>บันทึกที่ค้างส่งยังเก็บในเครื่อง', 'เข้าระบบใหม่', function () { call('logout').catch(function () { }); logoutLocal(); }); };
+  setTimeout(function () { var i = $('ukpin'); if (i) i.focus(); }, 50);
+}
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) { HIDDEN_AT = Date.now(); return; }
+  if (S.unlocked && S.token && HIDDEN_AT && Date.now() - HIDDEN_AT > LOCK_AFTER * 60000) {
+    LOCK.get().then(function (lk) { if (lk) drawLock(lk, S.me); });
+  }
+  HIDDEN_AT = 0;
+});
 
 /* ================== โครงหน้าจอ ================== */
 var TABS = {
@@ -338,6 +403,7 @@ var TABS = {
   exec: [['stats', '📊', 'ภาพรวม']]
 };
 function shell() {
+  if (S.locked) return;
   var me = S.me;
   if (!S.tab || !TABS[me.role].some(function (t) { return t[0] === S.tab; })) S.tab = TABS[me.role][0][0];
   $('app').innerHTML = '<header class="top"><div class="row"><div class="av">' + (ROLE_AV[me.role] || '🙂') + '</div><div class="who"><b>' + h(me.name) + '</b><small>' + h(me.roleName) + (me.unit ? ' · ' + h(me.unit) : '') + '</small></div>' +
@@ -357,6 +423,7 @@ function go(tab) { S.tab = tab; S.stack = []; render(); window.scrollTo(0, 0); }
 function push(fn) { S.stack.push(fn); fn(); window.scrollTo(0, 0); }
 function back() { S.stack.pop(); var f = S.stack[S.stack.length - 1]; if (f) f(); else render(); window.scrollTo(0, 0); }
 function render() {
+  if (S.locked) return;
   if (!$('main')) return shell();
   drawTabs();
   ({ today: vToday, people: vPeople, sent: vSent, alerts: vAlerts, stats: vStats, staff: vStaff, migrate: vMigrate }[S.tab] || vPeople)();
