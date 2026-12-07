@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>ดูแลผู้สูงอายุ · องค์การบริหารส่วนตำบลป่าสะแก</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ดูแลผู้สูงอายุ">
+<script src="config.js"></script>
+<style>
+:root{--pri:#0f766e;--pri-l:#ccfbf1;--ink:#1f2937;--mute:#6b7280;--line:#e5e7eb;--bg:#f3f6f8;--card:#fff;--ok:#15803d;--okb:#dcfce7;--warn:#b45309;--warnb:#fef3c7;--bad:#b91c1c;--badb:#fee2e2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Noto Sans Thai",Tahoma,system-ui,sans-serif;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px 96px}
+header.top{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;padding:10px 12px}
+header.top .row{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:8px}
+header.top .who{flex:1;min-width:0;line-height:1.2}
+header.top .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .who small{opacity:.85}
+.pill{border-radius:999px;padding:4px 10px;font-size:14px;white-space:nowrap;border:0;cursor:pointer}
+.pill.on{background:#ecfdf5;color:var(--ok)}.pill.off{background:var(--warnb);color:var(--warn)}.pill.err{background:var(--badb);color:var(--bad)}
+.iconbtn{background:transparent;border:0;color:#fff;font-size:22px;padding:4px 6px;cursor:pointer}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center}
+nav.tabs .in{display:flex;max-width:720px;width:100%}
+nav.tabs button{flex:1;border:0;background:none;padding:8px 2px 10px;font-size:13px;color:var(--mute);cursor:pointer}
+nav.tabs button span{display:block;font-size:22px}
+nav.tabs button.on{color:var(--pri);font-weight:600}
+nav.tabs .bdg{background:var(--bad);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;margin-left:2px}
+h2{font-size:20px;margin:16px 2px 8px}
+h3{font-size:17px;margin:14px 2px 6px;color:var(--pri)}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.07);margin-bottom:10px}
+.item{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:pointer;border-left:5px solid transparent}
+.item .m{flex:1;min-width:0}.item .m b{display:block}.item .m small{color:var(--mute);display:block}
+.item.late{border-left-color:var(--bad)}.item.due{border-left-color:var(--warn)}.item.ok{border-left-color:var(--ok)}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:13px;margin:2px 2px 0 0;background:#eef2f7;color:#374151;white-space:nowrap}
+.t-bed{background:var(--badb);color:var(--bad)}.t-home{background:var(--warnb);color:var(--warn)}.t-soc{background:var(--okb);color:var(--ok)}
+.t-wait{background:#e0e7ff;color:#3730a3}.t-dead{background:#e5e7eb;color:#4b5563}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 16px;background:var(--pri);color:#fff;font-weight:600;cursor:pointer;text-align:center}
+.btn.block{display:block;width:100%}.btn.sec{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}.btn.ghost{background:#eef2f7;color:var(--ink)}
+.btn.danger{background:var(--bad)}.btn:disabled{opacity:.5}
+.btn.sm{padding:6px 10px;font-size:15px}
+label.f{display:block;font-size:15px;color:var(--mute);margin:10px 0 4px}
+input.i,select.i,textarea.i{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#fff;font-size:17px}
+textarea.i{min-height:64px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 11px;font-size:15px;cursor:pointer}
+.chips button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.adl{border-top:1px solid var(--line);padding:8px 0}
+.adl .q{font-weight:600;font-size:16px}
+.adl .opts{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.adl .opts button{text-align:left;border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:7px 9px;font-size:15px;cursor:pointer}
+.adl .opts button.on{background:var(--pri-l);border-color:var(--pri);font-weight:600}
+.adl .opts button.was:not(.on){border-style:dashed}
+.adl.chg .q::after{content:" • เปลี่ยนจากครั้งก่อน";color:var(--warn);font-weight:400;font-size:13px}
+.sum{position:sticky;top:54px;z-index:3;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 2px 6px rgba(0,0,0,.1);display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.note{font-size:14px;color:var(--mute)}
+.warnbox{background:var(--warnb);color:#78350f;border-radius:10px;padding:9px 12px;font-size:15px;margin:8px 0}
+.errbox{background:var(--badb);color:#7f1d1d;border-radius:10px;padding:9px 12px;font-size:15px;margin:8px 0}
+.okbox{background:var(--okb);color:#14532d;border-radius:10px;padding:9px 12px;font-size:15px;margin:8px 0}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:16px}.kv div:nth-child(odd){color:var(--mute)}
+canvas.sig{width:100%;height:170px;border:1.5px dashed #94a3b8;border-radius:10px;background:#fff;touch-action:none}
+.photo img{max-width:100%;border-radius:10px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;z-index:20;max-width:90%;text-align:center;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.modal .box{background:#fff;border-radius:16px 16px 0 0;padding:16px;width:100%;max-width:720px;max-height:88vh;overflow:auto}
+.bar{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0}.bar .l{width:110px;color:var(--mute)}.bar .t{flex:1;background:#eef2f7;border-radius:6px;height:16px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--pri)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat .card{text-align:center;margin:0}.stat b{display:block;font-size:24px;color:var(--pri)}
+.muted{color:var(--mute)}.center{text-align:center}.right{text-align:right}.hide{display:none!important}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.tl{border-left:3px solid var(--line);margin-left:6px;padding-left:12px}
+.tl .v{position:relative;margin-bottom:10px}.tl .v::before{content:"";position:absolute;left:-19px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--pri)}
+.login{max-width:380px;margin:9vh auto 0;padding:0 16px}
+.login h1{font-size:23px;text-align:center;margin:6px 0}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<script>
+var B = {"org":"องค์การบริหารส่วนตำบลป่าสะแก","ver":"1.1.0","adl":[["รับประทานอาหาร",["0 ไม่สามารถตักอาหารเข้าปากได้","1 ตักอาหารเองได้ แต่ต้องมีคนช่วย","2 ตักอาหารและช่วยตัวเองได้เป็นปกติ"]],["ล้างหน้า หวีผม แปรงฟัน โกนหนวด",["0 ต้องการความช่วยเหลือ","1 ทำได้เอง"]],["ลุกนั่งจากที่นอน/เตียงไปเก้าอี้",["0 ไม่สามารถนั่งได้ หรือใช้ 2 คนช่วยยกขึ้น","1 ต้องใช้คน 1 คนแข็งแรง หรือ 2 คนทั่วไปช่วยกันยกขึ้น","2 ต้องการความช่วยเหลือบ้าง ช่วยพยุงเล็กน้อย","3 ทำได้เอง"]],["ใช้ห้องน้ำ",["0 ช่วยตัวเองไม่ได้","1 ทำเองได้บ้าง ต้องการความช่วยเหลือบางสิ่ง","2 ช่วยเหลือตัวเองได้ดี"]],["เคลื่อนที่ภายในห้อง/บ้าน",["0 เคลื่อนที่ไปไหนไม่ได้","1 ใช้รถเข็นให้เคลื่อนที่ได้เอง (ไม่ต้องมีคนเข็นให้)","2 เดินหรือเคลื่อนที่โดยมีคนช่วย","3 เดินหรือเคลื่อนที่ได้เอง"]],["สวมใส่เสื้อผ้า",["0 ต้องมีคนสวมใส่ให้","1 ช่วยตัวเองได้ประมาณร้อยละ 50 ที่เหลือมีคนช่วย","2 ช่วยตัวเองได้ดี"]],["ขึ้นลงบันได 1 ชั้น",["0 ไม่สามารถทำได้","1 ต้องการคนช่วย","2 ช่วยตัวเองได้ดี"]],["อาบน้ำ",["0 ต้องมีคนช่วยหรือทำให้","1 อาบน้ำได้เอง"]],["กลั้นอุจจาระ",["0 กลั้นไม่ได้ หรือต้องการการสวนอุจจาระอยู่เสมอ","1 กลั้นไม่ได้บางครั้ง","2 กลั้นได้เป็นปกติ"]],["กลั้นปัสสาวะ",["0 กลั้นไม่ได้ หรือใส่สายสวนปัสสาวะ แต่ไม่สามารถดูแลเองได้","1 กลั้นได้บางครั้ง","2 กลั้นได้ปกติ"]]]};
+/* ================== สถานะหลัก ================== */
+var S = { token: null, me: null, data: null, tab: null, stack: [], online: navigator.onLine, syncing: false, queue: [], lastSync: '', filter: {} };
+var ADL = B.adl;
+var TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+
+/* ================== ที่เก็บในเครื่อง (IndexedDB) ================== */
+var DB = (function () {
+  var dbp = null;
+  function open() {
+    if (dbp) return dbp;
+    dbp = new Promise(function (res, rej) {
+      var r = indexedDB.open('pw-elder', 1);
+      r.onupgradeneeded = function () { var d = r.result; d.createObjectStore('kv'); d.createObjectStore('queue', { keyPath: 'cid' }); };
+      r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); };
+    });
+    return dbp;
+  }
+  function tx(store, mode, fn) { return open().then(function (d) { return new Promise(function (res, rej) { var t = d.transaction(store, mode), s = t.objectStore(store), out = fn(s); t.oncomplete = function () { res(out && out.result !== undefined ? out.result : out); }; t.onerror = function () { rej(t.error); }; }); }); }
+  return {
+    get: function (k) { return tx('kv', 'readonly', function (s) { return s.get(k); }); },
+    set: function (k, v) { return tx('kv', 'readwrite', function (s) { s.put(v, k); }); },
+    del: function (k) { return tx('kv', 'readwrite', function (s) { s.delete(k); }); },
+    qAll: function () { return tx('queue', 'readonly', function (s) { return s.getAll(); }); },
+    qPut: function (o) { return tx('queue', 'readwrite', function (s) { s.put(o); }); },
+    qDel: function (k) { return tx('queue', 'readwrite', function (s) { s.delete(k); }); }
+  };
+})();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+
+/* ================== เรียกเซิร์ฟเวอร์ ================== */
+function call(action, payload) {
+  return new Promise(function (res, rej) {
+    function ok(r) {
+      setOnline(true);
+      if (r && r.ok) res(r.data);
+      else {
+        var e = { msg: (r && r.error) || 'ผิดพลาด', code: r && r.code };
+        if (e.code === 'AUTH') { logoutLocal(e.msg); }
+        rej(e);
+      }
+    }
+    function bad(msg) { setOnline(false); rej({ net: true, msg: 'เชื่อมต่อไม่ได้ (' + (msg || 'ออฟไลน์') + ')' }); }
+    if (window.API_URL) { // แอปที่ติดตั้งลงมือถือ: ส่งตรงไป Apps Script
+      if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(window.API_URL)) return rej({ msg: 'ยังไม่ได้ใส่ลิงก์ Apps Script ในไฟล์ config.js' });
+      var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 60000);
+      fetch(window.API_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: action, token: S.token, payload: payload || {} }), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (r) { clearTimeout(tm); ok(r); }, function (err) { clearTimeout(tm); bad(err && err.name === 'AbortError' ? 'หมดเวลา' : (err && err.message)); });
+      return;
+    }
+    if (!window.google || !google.script) return rej({ net: true, msg: 'ไม่ได้เปิดผ่านลิงก์ระบบ' });
+    google.script.run.withSuccessHandler(ok).withFailureHandler(function (err) { bad(err && err.message); }).api(action, S.token, payload || {});
+  });
+}
+
+/* ================== แอปติดตั้งลงมือถือ (เฉพาะเวอร์ชันบนที่ฝากเว็บ) ================== */
+var INSTALL = null;
+if (window.API_URL) {
+  try { var m0 = JSON.parse(localStorage.getItem('pw-meta') || 'null'); if (m0 && m0.org) { B.org = m0.org; if (m0.adl) ADL = B.adl = m0.adl; } } catch (e) { }
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').then(function (reg) {
+      reg.addEventListener('updatefound', function () {
+        var w = reg.installing; if (w) w.addEventListener('statechange', function () { if (w.state === 'installed' && navigator.serviceWorker.controller) toast('มีแอปรุ่นใหม่แล้ว จะใช้ตอนเปิดแอปครั้งหน้า', 4000); });
+      });
+    }).catch(function () { });
+  });
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INSTALL = e; });
+}
+function isStandalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+function installHtml() {
+  if (!window.API_URL || isStandalone()) return '';
+  if (INSTALL) return '<button class="btn ghost block" onclick="doInstall()">📲 ติดตั้งแอปลงมือถือ</button>';
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  return '<div class="note center">📲 ติดตั้งเป็นแอป: ' + (ios ? 'แตะปุ่มแชร์ ⬆️ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"' : 'แตะ ⋮ มุมขวาบน แล้วเลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"') + ' เปิดได้แม้ไม่มีเน็ต</div>';
+}
+function doInstall() { if (!INSTALL) return; closeModal(); INSTALL.prompt(); INSTALL.userChoice.then(function () { INSTALL = null; }); }
+
+/* ================== ตัวช่วย ================== */
+function h(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function $(id) { return document.getElementById(id); }
+function today() { var d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+function nowHM() { var d = new Date(); return p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+function p2(n) { return ('0' + n).slice(-2); }
+function addDays(ymd, n) { var d = new Date(ymd + 'T12:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+function dayDiff(a, b) { return Math.round((new Date(a + 'T12:00:00') - new Date(b + 'T12:00:00')) / 864e5); }
+function fd(ymd, long) { if (!ymd || !/^\d{4}-\d{2}-\d{2}/.test(ymd)) return ymd || '-'; var y = +ymd.slice(0, 4) + 543, m = +ymd.slice(5, 7), d = +ymd.slice(8, 10); return d + ' ' + TH_M[m - 1] + ' ' + (long ? y : String(y).slice(2)); }
+function uid() { return 'c' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6); }
+function grpTag(g) { return g ? '<span class="tag ' + ({ 'ติดเตียง': 't-bed', 'ติดบ้าน': 't-home', 'ติดสังคม': 't-soc' }[g] || '') + '">' + h(g) + '</span>' : ''; }
+function adlGroup(s) { return s >= 12 ? 'ติดสังคม' : s >= 5 ? 'ติดบ้าน' : 'ติดเตียง'; }
+function nextDaysFor(g) { var n = (S.data && S.data.nextDays) || [7, 14, 30]; return g === 'ติดเตียง' ? n[0] : g === 'ติดบ้าน' ? n[1] : g === 'ติดสังคม' ? n[2] : n[1]; }
+function toast(msg, ms) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, ms || 2600); }
+function busy(btn, on, txt) { if (!btn) return; if (on) { btn._t = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> ' + (txt || 'กำลังทำงาน'); } else { btn.disabled = false; if (btn._t) btn.innerHTML = btn._t; } }
+function modal(html) { var l = $('layer'); l.innerHTML = '<div class="modal" id="mdl"><div class="box">' + html + '</div></div>'; $('mdl').onclick = function (e) { if (e.target.id === 'mdl') closeModal(); }; }
+function closeModal() { $('layer').innerHTML = ''; }
+function ask(msg, okText, fn, danger) { modal('<p style="font-size:18px">' + msg + '</p><div class="row"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn ' + (danger ? 'danger' : '') + '" id="askOk">' + (okText || 'ตกลง') + '</button></div>'); $('askOk').onclick = function () { closeModal(); fn(); }; }
+function canEdit() { return S.me && (S.me.role === 'admin' || S.me.role === 'cm'); }
+function canVisit() { return S.me && (S.me.role === 'admin' || S.me.role === 'cm' || S.me.role === 'cg'); }
+function person(id) { return (S.data.persons || []).find(function (p) { return p.id === id; }); }
+
+/* ================== สถานะออนไลน์ + คิวส่ง ================== */
+function setOnline(v) { if (S.online !== v) { S.online = v; drawPill(); if (v) syncNow(); } }
+window.addEventListener('online', function () { setOnline(true); });
+window.addEventListener('offline', function () { setOnline(false); });
+setInterval(function () { if (S.queue.some(function (q) { return !q.err; })) syncNow(); }, 30000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) syncNow(); });
+
+function loadQueue() { return DB.qAll().then(function (a) { S.queue = (a || []).filter(function (q) { return !S.me || q.staffId === S.me.id; }).sort(function (x, y) { return x.at < y.at ? -1 : 1; }); drawPill(); }); }
+function drawPill() {
+  var el = $('pill'); if (!el) return;
+  var n = S.queue.length, bad = S.queue.filter(function (q) { return q.err; }).length;
+  el.className = 'pill ' + (bad ? 'err' : S.online ? 'on' : 'off');
+  el.innerHTML = S.syncing ? '<span class="spin"></span> กำลังส่ง' : (bad ? '⚠️ ส่งไม่ได้ ' + bad : (S.online ? '🟢 ออนไลน์' : '🟡 ออฟไลน์') + (n ? ' · ค้างส่ง ' + n : ''));
+}
+function syncNow() {
+  if (S.syncing || !S.token || !S.queue.length) return Promise.resolve();
+  S.syncing = true; drawPill();
+  var list = S.queue.filter(function (q) { return !q.err; }), sent = 0;
+  function next(i) {
+    if (i >= list.length) return Promise.resolve();
+    var q = list[i];
+    return call('submitVisit', q.payload).then(function (r) {
+      sent++; markSent(q, r); return DB.qDel(q.cid).then(function () { return next(i + 1); });
+    }, function (e) {
+      if (e.net) return; // เน็ตหลุด หยุดไว้ก่อน ลองใหม่รอบหน้า
+      if (e.code === 'AUTH') return;
+      q.err = e.msg; return DB.qPut(q).then(function () { return next(i + 1); });
+    });
+  }
+  return next(0).then(function () { return loadQueue(); }).then(function () {
+    S.syncing = false; drawPill();
+    if (sent) { toast('ส่งบันทึกเยี่ยมแล้ว ' + sent + ' รายการ ✅'); refreshBoot(true); }
+    if (S.tab === 'sent' || S.tab === 'today') render();
+  }, function () { S.syncing = false; drawPill(); });
+}
+function markSent(q, r) {
+  var p = person(q.pid); if (!p) return;
+  p.lastDate = q.payload.date; p.next = q.payload.next; p.nVisits = (p.nVisits || 0) + (r && r.dup ? 0 : 1);
+  if (p.d) p.lastV = q.local;
+}
+
+/* ================== เข้าระบบ ================== */
+function start() {
+  DB.get('session').then(function (s) {
+    if (!s || !s.token) return drawLogin();
+    S.token = s.token; S.me = s.me;
+    return DB.get('boot:' + s.me.id).then(function (b) {
+      if (b) { S.data = b; S.me = b.me; }
+      return loadQueue();
+    }).then(function () {
+      if (S.data) { shell(); }
+      else $('app').innerHTML = '<div class="login"><p class="center"><span class="spin"></span> กำลังโหลดข้อมูล</p></div>';
+      return refreshBoot(!!S.data);
+    });
+  }).catch(function () { drawLogin(); });
+}
+function refreshBoot(quiet) {
+  return call('boot').then(function (d) {
+    S.data = d; S.me = d.me;
+    if (d.meta) { B.org = d.meta.org; ADL = B.adl = d.meta.adl || B.adl; if (window.API_URL) try { localStorage.setItem('pw-meta', JSON.stringify(d.meta)); } catch (e) { } }
+    DB.set('boot:' + d.me.id, d); DB.set('session', { token: S.token, me: d.me });
+    if (d.me.mustChange) return drawChangePin(true);
+    if (!quiet || !$('main')) shell(); else if (S.stack.length === 0) render();
+    syncNow();
+  }, function (e) {
+    if (e.net) { if (!S.data) $('app').innerHTML = '<div class="login"><div class="errbox">ยังไม่มีข้อมูลในเครื่องและเชื่อมต่อไม่ได้ กรุณาเปิดตอนมีสัญญาณ</div><button class="btn block" onclick="start()">ลองใหม่</button></div>'; }
+    else if (!quiet) toast(e.msg);
+  });
+}
+function drawLogin(msg) {
+  $('app').innerHTML = '<div class="login"><div class="center" style="font-size:44px">🏡</div><h1>ระบบดูแลผู้สูงอายุ<br>และผู้มีภาวะพึ่งพิง</h1><p class="center muted">' + h(B.org) + '</p>' +
+    (msg ? '<div class="warnbox">' + h(msg) + '</div>' : '') +
+    '<div class="card"><label class="f">เบอร์โทรศัพท์</label><input class="i" id="lp" inputmode="tel" maxlength="12" autocomplete="username" placeholder="08xxxxxxxx">' +
+    '<label class="f">PIN 6 หลัก</label><input class="i" id="lpin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="••••••">' +
+    '<div id="lerr"></div><button class="btn block" style="margin-top:14px" id="lbtn">เข้าสู่ระบบ</button></div>' +
+    installHtml() + '<p class="center note">ลืม PIN ให้ติดต่อผู้ดูแลระบบเพื่อตั้งใหม่ · v' + h(B.ver) + '</p></div>';
+  $('lpin').onkeydown = function (e) { if (e.key === 'Enter') doLogin(); };
+  $('lbtn').onclick = doLogin;
+}
+function doLogin() {
+  var b = $('lbtn'); busy(b, true, 'กำลังตรวจสอบ');
+  call('login', { phone: $('lp').value, pin: $('lpin').value }).then(function (r) {
+    S.token = r.token; S.me = null;
+    return DB.set('session', { token: r.token, me: {} }).then(function () { return refreshBoot(false); });
+  }, function (e) { busy(b, false); $('lerr').innerHTML = '<div class="errbox">' + h(e.msg) + '</div>'; });
+}
+function drawChangePin(forced) {
+  $('app').innerHTML = '<div class="login"><h1>ตั้ง PIN ใหม่</h1>' + (forced ? '<div class="warnbox">เข้าระบบครั้งแรกด้วย PIN ชั่วคราว กรุณาตั้ง PIN ของตัวเอง</div>' : '') +
+    '<div class="card"><label class="f">PIN เดิม / PIN ชั่วคราว</label><input class="i" id="po" type="password" inputmode="numeric" maxlength="6">' +
+    '<label class="f">PIN ใหม่ 6 หลัก</label><input class="i" id="pn" type="password" inputmode="numeric" maxlength="6">' +
+    '<label class="f">ยืนยัน PIN ใหม่</label><input class="i" id="pn2" type="password" inputmode="numeric" maxlength="6"><div id="perr"></div>' +
+    '<button class="btn block" style="margin-top:14px" id="pbtn">บันทึก PIN</button>' + (forced ? '' : '<button class="btn ghost block" style="margin-top:8px" onclick="shell()">ยกเลิก</button>') + '</div></div>';
+  $('pbtn').onclick = function () {
+    if ($('pn').value !== $('pn2').value) { $('perr').innerHTML = '<div class="errbox">PIN ใหม่ทั้งสองช่องไม่ตรงกัน</div>'; return; }
+    var b = $('pbtn'); busy(b, true);
+    call('changePin', { oldPin: $('po').value, pin: $('pn').value }).then(function () { toast('ตั้ง PIN ใหม่แล้ว'); S.me.mustChange = false; refreshBoot(false); },
+      function (e) { busy(b, false); $('perr').innerHTML = '<div class="errbox">' + h(e.msg) + '</div>'; });
+  };
+}
+function logout() {
+  var n = S.queue.length;
+  var go = function () { call('logout').catch(function () {}); logoutLocal(); };
+  if (n) ask('ยังมีบันทึกเยี่ยมค้างส่ง ' + n + ' รายการ ถ้าออกจากระบบตอนนี้ รายการจะยังเก็บในเครื่อง และส่งได้เมื่อเข้าระบบด้วยบัญชีเดิม<br>ออกจากระบบ?', 'ออกจากระบบ', go);
+  else ask('ออกจากระบบ?', 'ออกจากระบบ', go);
+}
+function logoutLocal(msg) {
+  var id = S.me && S.me.id; S.token = null; S.data = null; S.stack = [];
+  DB.del('session'); if (id) DB.del('boot:' + id);
+  drawLogin(msg);
+}
+
+/* ================== โครงหน้าจอ ================== */
+var TABS = {
+  cg: [['today', '🏠', 'วันนี้'], ['people', '👥', 'คนที่ดูแล'], ['sent', '📤', 'ที่บันทึก']],
+  cm: [['alerts', '🔔', 'ติดตาม'], ['people', '👥', 'ทะเบียน'], ['stats', '📊', 'ภาพรวม']],
+  admin: [['alerts', '🔔', 'ติดตาม'], ['people', '👥', 'ทะเบียน'], ['stats', '📊', 'ภาพรวม'], ['staff', '🧑‍⚕️', 'ผู้ใช้'], ['migrate', '📦', 'ย้ายข้อมูล']],
+  osm: [['people', '👥', 'ทะเบียน']],
+  exec: [['stats', '📊', 'ภาพรวม']]
+};
+function shell() {
+  var me = S.me;
+  if (!S.tab || !TABS[me.role].some(function (t) { return t[0] === S.tab; })) S.tab = TABS[me.role][0][0];
+  $('app').innerHTML = '<header class="top"><div class="row"><div class="who"><b>' + h(me.name) + '</b><small>' + h(me.roleName) + (me.unit ? ' · ' + h(me.unit) : '') + '</small></div>' +
+    '<button class="pill" id="pill" onclick="pillInfo()"></button><button class="iconbtn" onclick="menu()">☰</button></div></header><div class="wrap" id="main"></div>' +
+    (TABS[me.role].length > 1 ? '<nav class="tabs"><div class="in" id="tabs"></div></nav>' : '');
+  drawPill(); render();
+}
+function drawTabs() {
+  var el = $('tabs'); if (!el) return;
+  var alerts = (S.data.alerts || []).filter(function (a) { return a.lvl >= 2 || a.kind === 'รอยืนยัน'; }).length;
+  el.innerHTML = TABS[S.me.role].map(function (t) {
+    var b = t[0] === 'alerts' && alerts ? '<span class="bdg">' + alerts + '</span>' : t[0] === 'sent' && S.queue.length ? '<span class="bdg">' + S.queue.length + '</span>' : '';
+    return '<button class="' + (S.tab === t[0] ? 'on' : '') + '" onclick="go(\'' + t[0] + '\')"><span>' + t[1] + '</span>' + t[2] + b + '</button>';
+  }).join('');
+}
+function go(tab) { S.tab = tab; S.stack = []; render(); window.scrollTo(0, 0); }
+function push(fn) { S.stack.push(fn); fn(); window.scrollTo(0, 0); }
+function back() { S.stack.pop(); var f = S.stack[S.stack.length - 1]; if (f) f(); else render(); window.scrollTo(0, 0); }
+function render() {
+  if (!$('main')) return shell();
+  drawTabs();
+  ({ today: vToday, people: vPeople, sent: vSent, alerts: vAlerts, stats: vStats, staff: vStaff, migrate: vMigrate }[S.tab] || vPeople)();
+}
+function menu() {
+  modal('<h3 style="margin-top:0">เมนู</h3>' +
+    '<button class="btn ghost block" onclick="closeModal();refreshBoot(false);toast(\'กำลังโหลดข้อมูลล่าสุด\')">🔄 โหลดข้อมูลล่าสุด</button><br>' +
+    '<button class="btn ghost block" onclick="closeModal();drawChangePin(false)">🔑 เปลี่ยน PIN</button><br>' +
+    '<button class="btn ghost block" onclick="closeModal();logout()">🚪 ออกจากระบบ</button>' +
+    (installHtml() ? '<br>' + installHtml() : '') +
+    '<p class="note center">ข้อมูลในเครื่องอัปเดต ' + h(S.data && S.data.at || '-') + ' · v' + h(B.ver) + '</p>');
+}
+function pillInfo() {
+  var n = S.queue.length;
+  modal('<h3 style="margin-top:0">สถานะการส่งข้อมูล</h3>' +
+    (S.online ? '<div class="okbox">เชื่อมต่ออยู่ ข้อมูลที่บันทึกจะส่งทันที</div>' : '<div class="warnbox">ตอนนี้ไม่มีสัญญาณ บันทึกเยี่ยมได้ตามปกติ ข้อมูลจะเก็บในเครื่องและส่งให้เองเมื่อมีสัญญาณ</div>') +
+    '<p>ค้างส่ง <b>' + n + '</b> รายการ</p>' + S.queue.map(qRow).join('') +
+    (n ? '<button class="btn block" onclick="closeModal();syncNow()">ส่งตอนนี้</button>' : '') +
+    '<p class="note">ข้อควรรู้: ถ้ามีรายการค้างส่ง ห้ามล้างข้อมูลเบราว์เซอร์ และควรเปิดหน้านี้ค้างไว้ตั้งแต่ตอนที่ยังมีเน็ต (ถ้าปิดแอปไปแล้ว ต้องรอมีเน็ตจึงเปิดใหม่ได้ แต่รายการที่บันทึกไว้ไม่หาย)</p>');
+}
+function qRow(q) {
+  return '<div class="card"><b>' + h(q.pname) + '</b> <span class="note">' + fd(q.payload.date) + ' ' + h(q.payload.tin) + '</span>' +
+    (q.err ? '<div class="errbox">ส่งไม่ได้: ' + h(q.err) + '</div><div class="row"><button class="btn sm sec" onclick="retryQ(\'' + q.cid + '\')">ลองส่งอีกครั้ง</button><button class="btn sm danger" onclick="dropQ(\'' + q.cid + '\')">ลบรายการนี้</button></div>' : '<div class="note">⏳ รอส่ง</div>') + '</div>';
+}
+function retryQ(cid) { var q = S.queue.find(function (x) { return x.cid === cid; }); if (!q) return; delete q.err; DB.qPut(q).then(loadQueue).then(function () { closeModal(); syncNow(); }); }
+function dropQ(cid) { ask('ลบบันทึกเยี่ยมที่ยังไม่ได้ส่งนี้ทิ้ง? (กู้คืนไม่ได้)', 'ลบ', function () { DB.qDel(cid).then(loadQueue).then(function () { toast('ลบแล้ว'); render(); }); }, true); }
+
+/* ================== CG: วันนี้ ================== */
+function dueInfo(p) {
+  var t = today();
+  if (S.queue.some(function (q) { return q.pid === p.id; })) return { cls: 'ok', txt: '⏳ บันทึกแล้ว รอส่ง', ord: 9 };
+  if (!p.next) return { cls: 'due', txt: p.lastDate ? 'ไม่มีวันนัด · เยี่ยมล่าสุด ' + fd(p.lastDate) : 'ยังไม่เคยเยี่ยม', ord: 2 };
+  var d = dayDiff(p.next, t);
+  if (d < 0) return { cls: 'late', txt: 'เลยนัด ' + (-d) + ' วัน (นัด ' + fd(p.next) + ')', ord: 0 };
+  if (d === 0) return { cls: 'due', txt: 'นัดวันนี้', ord: 1 };
+  return { cls: 'ok', txt: 'นัด ' + fd(p.next) + ' (อีก ' + d + ' วัน)', ord: 3 + d };
+}
+function activeCare(p) { return p.life !== 'เสียชีวิต' && p.care !== 'สิ้นสุดการดูแล'; }
+function vToday() {
+  var list = (S.data.persons || []).filter(activeCare).map(function (p) { return { p: p, d: dueInfo(p) }; });
+  var now = list.filter(function (x) { return x.d.ord <= 2; }).sort(function (a, b) { return a.d.ord - b.d.ord; });
+  var soon = list.filter(function (x) { return x.d.ord > 2 && x.d.ord <= 10; }).sort(function (a, b) { return a.d.ord - b.d.ord; });
+  $('main').innerHTML = '<h2>วันนี้ต้องไปบ้านใคร</h2>' +
+    (S.online ? '' : '<div class="warnbox">🟡 ออฟไลน์อยู่ บันทึกได้ตามปกติ ระบบจะส่งให้เมื่อมีสัญญาณ</div>') +
+    (now.length ? now.map(function (x) { return pItem(x.p, x.d); }).join('') : '<div class="card center muted">ไม่มีนัดค้างวันนี้ 👍</div>') +
+    (soon.length ? '<h3>นัดใน 7 วันข้างหน้า</h3>' + soon.map(function (x) { return pItem(x.p, x.d); }).join('') : '') +
+    (window.API_URL && isStandalone() ? '<p class="note">💡 แตะเปิดแอปสักครั้งตอนมีเน็ต รายชื่อจะอัปเดตลงเครื่อง ไปที่ไม่มีสัญญาณก็เปิดแอปและบันทึกได้</p>' : '<p class="note">💡 ก่อนออกไปพื้นที่ไม่มีสัญญาณ ให้เปิดหน้านี้ค้างไว้ตอนยังมีเน็ต (หรือติดตั้งเป็นแอป จะเปิดได้แม้ไม่มีเน็ต) รายชื่อและค่าครั้งก่อนเก็บอยู่ในเครื่องแล้ว</p>');
+}
+function pItem(p, d) {
+  d = d || null;
+  return '<div class="item ' + (d ? d.cls : '') + '" onclick="openPerson(\'' + p.id + '\')"><div class="m"><b>' + h(p.name) + '</b><small>' +
+    (p.age !== '' ? 'อายุ ' + h(p.age) + ' · ' : '') + 'หมู่ ' + h(p.moo || '-') + (p.unit && S.me.role !== 'cg' ? ' · ' + h(p.unit.replace('รพ.สต.', '')) : '') + '</small>' +
+    (d ? '<small>' + h(d.txt) + '</small>' : '') + '</div><div class="right">' + grpTag(p.grp) +
+    (p.life === 'เสียชีวิต' ? '<span class="tag t-dead">เสียชีวิต</span>' : '') + (p.ok !== 'ใช่' ? '<span class="tag t-wait">รอ CM ยืนยัน</span>' : '') + '</div></div>';
+}
+
+/* ================== ทะเบียน / คนที่ดูแล ================== */
+function vPeople() {
+  var f = S.filter, opts = S.data.options || {};
+  var role = S.me.role;
+  $('main').innerHTML = '<h2>' + (role === 'cg' ? 'คนที่ดูแล' : 'ทะเบียนบุคคล') + '</h2>' +
+    '<input class="i" id="q" placeholder="🔍 ค้นชื่อ / สกุล / เลขบัตร" value="' + h(f.q || '') + '">' +
+    '<div class="grid3" style="margin-top:6px"><select class="i" id="fm"><option value="">ทุกหมู่</option>' + (opts['หมู่'] || []).map(function (m) { return '<option ' + (f.moo === m ? 'selected' : '') + '>' + h(m) + '</option>'; }).join('') + '</select>' +
+    '<select class="i" id="fg"><option value="">ทุกกลุ่ม</option>' + ['ติดเตียง', 'ติดบ้าน', 'ติดสังคม', 'ยังไม่ประเมิน'].map(function (g) { return '<option ' + (f.grp === g ? 'selected' : '') + '>' + g + '</option>'; }).join('') + '</select>' +
+    '<select class="i" id="fc"><option value="">ทุกสถานะ</option>' + ['ได้รับการดูแล', 'ยังไม่ได้ดูแล', 'สิ้นสุดการดูแล', 'เสียชีวิต', 'รอยืนยัน'].map(function (g) { return '<option ' + (f.care === g ? 'selected' : '') + '>' + g + '</option>'; }).join('') + '</select></div>' +
+    (role !== 'cg' && role !== 'exec' ? '<button class="btn sec block" style="margin:10px 0" onclick="push(function(){vEdit(null)})">＋ เพิ่มบุคคล</button>' : '') +
+    '<div id="plist"></div>';
+  var draw = function () {
+    f.q = $('q').value.trim(); f.moo = $('fm').value; f.grp = $('fg').value; f.care = $('fc').value;
+    var q = f.q.replace(/\s|-/g, '');
+    var list = (S.data.persons || []).filter(function (p) {
+      if (q && (p.name + p.idc).replace(/\s|-/g, '').indexOf(q) < 0) return false;
+      if (f.moo && String(p.moo) !== f.moo) return false;
+      if (f.grp && (f.grp === 'ยังไม่ประเมิน' ? p.grp : p.grp !== f.grp)) return false;
+      if (f.care === 'เสียชีวิต' && p.life !== 'เสียชีวิต') return false;
+      if (f.care === 'รอยืนยัน' && p.ok === 'ใช่') return false;
+      if (f.care === 'ยังไม่ได้ดูแล' && (p.care || p.life === 'เสียชีวิต')) return false;
+      if (['ได้รับการดูแล', 'สิ้นสุดการดูแล'].indexOf(f.care) >= 0 && p.care !== f.care) return false;
+      return true;
+    });
+    var total = list.length;
+    list.sort(function (a, b) { return (a.moo - b.moo) || a.name.localeCompare(b.name, 'th'); });
+    $('plist').innerHTML = '<p class="note">พบ ' + total + ' คน' + (total > 200 ? ' (แสดง 200 คนแรก พิมพ์ค้นเพื่อแคบลง)' : '') + '</p>' +
+      list.slice(0, 200).map(function (p) { return pItem(p, role === 'cg' ? dueInfo(p) : null); }).join('');
+  };
+  ['q', 'fm', 'fg', 'fc'].forEach(function (id) { $(id).oninput = draw; });
+  draw();
+}
+
+function openPerson(id) { push(function () { vPerson(id); }); }
+function vPerson(id) {
+  var p = person(id);
+  $('main').innerHTML = '<p><button class="btn ghost sm" onclick="back()">‹ กลับ</button></p><div id="pv">' + (p ? personHtml(p, null) : '') + '</div><p class="center note" id="pvload"><span class="spin"></span> กำลังโหลดประวัติ</p>';
+  call('person', { id: id }).then(function (d) {
+    if (!$('pv')) return;
+    var cur = person(id); if (cur) { Object.assign(cur, { team: d.team, grp: d.grp, adl: d.adl, ok: d.ok, care: d.care, life: d.life }); if (cur.d) { cur.d = d.d; cur.lastV = d.lastV; } }
+    $('pv').innerHTML = personHtml(d, d); $('pvload').remove();
+  }, function (e) {
+    if ($('pvload')) $('pvload').innerHTML = e.net ? '🟡 ออฟไลน์: แสดงข้อมูลที่เก็บในเครื่อง' : h(e.msg);
+  });
+}
+function personHtml(p, full) {
+  var d = p.d || {}, r = full && full.raw || {};
+  var team = (p.team || []).map(function (t) { return '<span class="tag">' + ({ cg: 'CG', cm: 'CM', osm: 'อสม.' }[t.role] || t.role) + ': ' + h(t.name) + '</span>'; }).join('') || '<span class="muted">ยังไม่ได้มอบหมาย</span>';
+  var geo = p.geo ? '<a href="https://www.google.com/maps?q=' + encodeURIComponent(p.geo) + '" target="_blank">🗺️ แผนที่บ้าน</a>' : '<span class="muted">ยังไม่มีพิกัด</span>';
+  var html = '<div class="card"><div style="font-size:21px;font-weight:700">' + h(p.name) + '</div>' +
+    '<div>' + grpTag(p.grp) + (p.adl !== '' && p.adl !== undefined ? '<span class="tag">ADL ' + h(p.adl) + '</span>' : '') + (p.tai ? '<span class="tag">TAI ' + h(p.tai) + '</span>' : '') +
+    (p.life === 'เสียชีวิต' ? '<span class="tag t-dead">เสียชีวิต</span>' : '') + (p.care ? '<span class="tag">' + h(p.care) + '</span>' : '') + (p.ok !== 'ใช่' ? '<span class="tag t-wait">รอ CM ยืนยัน</span>' : '') + (p.hb ? '<span class="tag">💪 ธนาคารสุขภาพ</span>' : '') + '</div>' +
+    '<div class="kv" style="margin-top:8px"><div>เลขบัตร</div><div>' + h(p.idc || '-') + '</div><div>อายุ</div><div>' + h(p.age === '' ? '-' : p.age + ' ปี') + (p.sex ? ' · ' + h(p.sex) : '') + '</div>' +
+    '<div>ที่อยู่</div><div>' + h((d.addr || '') + ' หมู่ ' + (p.moo || '-') + ' ' + (p.tambon || '')) + '</div><div>รพ.สต.</div><div>' + h(p.unit || '-') + '</div>' +
+    (d.tel ? '<div>โทร</div><div><a href="tel:' + h(d.tel) + '">' + h(d.tel) + '</a></div>' : '') +
+    (d.rel ? '<div>ญาติผู้ดูแล</div><div>' + h(d.rel) + (d.relTel ? ' · <a href="tel:' + h(d.relTel) + '">' + h(d.relTel) + '</a>' : '') + '</div>' : '') +
+    (d.dis ? '<div>โรคประจำตัว</div><div>' + h(d.dis) + '</div>' : '') + (d.allergy ? '<div>แพ้ยา/อาหาร</div><div>' + h(d.allergy) + '</div>' : '') +
+    (d.caution ? '<div>ข้อควรระวัง</div><div><b style="color:var(--bad)">' + h(d.caution) + '</b></div>' : '') + (d.need ? '<div>ความต้องการ</div><div>' + h(d.need) + '</div>' : '') +
+    (d.size ? '<div>ไซซ์ผ้าอ้อม</div><div>' + h(d.size) + '</div>' : '') +
+    '<div>ทีมดูแล</div><div>' + team + '</div><div>บ้าน</div><div>' + geo + '</div></div>' +
+    '<div class="row" style="margin-top:12px">' + (canVisit() && p.life !== 'เสียชีวิต' ? '<button class="btn" onclick="startVisit(\'' + p.id + '\')">📝 บันทึกเยี่ยม</button>' : '') +
+    ((canEdit() || S.me.role === 'osm' && p.ok !== 'ใช่') && full ? '<button class="btn sec" onclick="push(function(){vEdit(\'' + p.id + '\')})">✏️ แก้ไข</button>' : '') + '</div>' +
+    (canEdit() && full ? '<button class="btn ghost block" style="margin-top:8px" onclick="teamModal(\'' + p.id + '\')">👥 มอบหมาย CG / CM / อสม.</button>' : '') + '</div>';
+  var vs = full ? full.visits : (p.lastV ? [p.lastV] : []);
+  html += '<h3>ประวัติเยี่ยมบ้าน' + (full ? ' (' + (p.nVisits || vs.length) + ' ครั้ง)' : '') + '</h3>';
+  var pend = S.queue.filter(function (q) { return q.pid === p.id; });
+  html += pend.map(function (q) { return '<div class="card"><b>' + fd(q.payload.date) + '</b> <span class="tag t-wait">⏳ รอส่ง</span></div>'; }).join('');
+  if (!vs.length && !pend.length) html += '<div class="card muted center">ยังไม่มีบันทึก</div>';
+  if (vs.length > 1) html += adlTrend(vs);
+  html += '<div class="tl">' + vs.map(visitCard).join('') + '</div>';
+  return html;
+}
+function adlTrend(vs) {
+  var pts = vs.filter(function (v) { return v.sum !== '' && v.sum !== null && v.sum !== undefined; }).slice(0, 12).reverse();
+  if (pts.length < 2) return '';
+  var W = 320, H = 90, n = pts.length;
+  var xy = pts.map(function (v, i) { return [10 + i * (W - 20) / (n - 1), H - 12 - Number(v.sum) / 20 * (H - 24)]; });
+  return '<div class="card"><div class="note">คะแนน ADL ' + n + ' ครั้งล่าสุด (เต็ม 20)</div><svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto">' +
+    '<line x1="0" x2="' + W + '" y1="' + (H - 12 - 12 / 20 * (H - 24)) + '" y2="' + (H - 12 - 12 / 20 * (H - 24)) + '" stroke="#bbf7d0" stroke-dasharray="4"/>' +
+    '<line x1="0" x2="' + W + '" y1="' + (H - 12 - 5 / 20 * (H - 24)) + '" y2="' + (H - 12 - 5 / 20 * (H - 24)) + '" stroke="#fde68a" stroke-dasharray="4"/>' +
+    '<polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="' + xy.map(function (p) { return p.join(','); }).join(' ') + '"/>' +
+    xy.map(function (p, i) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="#0f766e"/><text x="' + p[0] + '" y="' + (p[1] - 6) + '" font-size="11" text-anchor="middle" fill="#374151">' + pts[i].sum + '</text>'; }).join('') + '</svg></div>';
+}
+function visitCard(v) {
+  var vit = [v.sys ? 'BP ' + v.sys + '/' + v.dia : '', v.pulse ? 'ชีพจร ' + v.pulse : '', v.temp ? v.temp + '°C' : '', v.w ? v.w + ' กก.' : '', v.dtx ? 'DTX ' + v.dtx : ''].filter(Boolean).join(' · ');
+  return '<div class="v card"><b>' + fd(v.date, true) + '</b> <span class="note">' + h(v.tin || '') + (v.order ? ' · ครั้งที่ ' + v.order + ' ของเดือน' : '') + '</span>' +
+    (v.status === 'รอยืนยัน' ? ' <span class="tag t-wait">รอ CM ยืนยัน</span>' : '') + (v.src ? ' <span class="tag">' + h(v.src) + '</span>' : '') +
+    '<div class="note">โดย ' + h(v.by || '-') + '</div>' + (vit ? '<div>' + h(vit) + '</div>' : '') +
+    (v.sum !== '' && v.sum !== undefined ? '<div>ADL ' + h(v.sum) + ' ' + grpTag(v.grp) + (v.eval ? ' · ผลประเมิน <b>' + h(v.eval) + '</b>' : '') + '</div>' : (v.eval ? '<div>ผลประเมิน <b>' + h(v.eval) + '</b></div>' : '')) +
+    (v.prob ? '<div><span class="muted">ปัญหา:</span> ' + h(v.prob) + '</div>' : '') + (v.act ? '<div><span class="muted">ดูแล:</span> ' + h(v.act) + '</div>' : '') +
+    (v.note ? '<div><span class="muted">หมายเหตุ:</span> ' + h(v.note) + '</div>' : '') + (v.next ? '<div class="note">นัดครั้งถัดไป ' + fd(v.next, true) + '</div>' : '') +
+    (Number(v.far) > ((S.data && S.data.farM) || 300) ? '<div class="warnbox">เช็คอินห่างจากพิกัดบ้าน ' + Math.round(v.far) + ' ม.</div>' : '') +
+    (v.id && (v.photo || v.sig) ? '<div class="row" style="margin-top:6px">' + (v.photo ? '<button class="btn ghost sm" onclick="showPhoto(\'' + v.id + '\',\'photo\',this)">📷 รูป</button>' : '') + (v.sig ? '<button class="btn ghost sm" onclick="showPhoto(\'' + v.id + '\',\'sig\',this)">✍️ ลายเซ็น</button>' : '') + '</div><div class="photo" id="ph-' + v.id + '"></div>' : '') + '</div>';
+}
+function showPhoto(vid, kind, btn) {
+  busy(btn, true, 'โหลด');
+  call('photo', { vid: vid, kind: kind }).then(function (src) { busy(btn, false); $('ph-' + vid).innerHTML = '<img src="' + src + '">'; }, function (e) { busy(btn, false); toast(e.msg); });
+}
+
+/* ================== มอบหมายทีม ================== */
+function teamModal(pid) {
+  var p = person(pid), staff = S.data.staff || [];
+  var sel = function (role, label) {
+    var cur = (p.team || []).find(function (t) { return t.role === role; });
+    var list = staff.filter(function (s) { return s.role === role || role === 'cg' && s.role === 'cm'; }).filter(function (s) { return !p.unit || !s.unit || s.unit === p.unit; });
+    return '<label class="f">' + label + '</label><select class="i" id="tm-' + role + '"><option value="">— ไม่มี —</option>' + list.map(function (s) { return '<option value="' + s.id + '" ' + (cur && cur.id === s.id ? 'selected' : '') + '>' + h(s.name) + '</option>'; }).join('') + '</select>';
+  };
+  modal('<h3 style="margin-top:0">มอบหมายผู้ดูแล: ' + h(p.name) + '</h3>' + sel('cg', 'CG ผู้เยี่ยมบ้าน') + sel('cm', 'CM ผู้จัดการ') + sel('osm', 'อสม. ประจำ') +
+    '<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn" id="tmok">บันทึก</button></div>');
+  $('tmok').onclick = function () {
+    var b = this; busy(b, true);
+    var jobs = ['cg', 'cm', 'osm'].filter(function (r) { var cur = (p.team || []).find(function (t) { return t.role === r; }); return ($('tm-' + r).value || '') !== (cur ? cur.id : ''); });
+    var run = function (i) { if (i >= jobs.length) return Promise.resolve(); return call('setTeam', { id: pid, role: jobs[i], staffId: $('tm-' + jobs[i]).value }).then(function () { return run(i + 1); }); };
+    run(0).then(function () { closeModal(); toast('บันทึกแล้ว'); refreshBoot(true).then(function () { vPerson(pid); }); }, function (e) { busy(b, false); toast(e.msg); });
+  };
+}
+
+/* ================== แก้ไข / เพิ่มบุคคล ================== */
+var EDIT_FIELDS = [
+  ['ข้อมูลส่วนตัว'], ['เลขบัตร', 'text', 'idc'], ['คำนำหน้า', 'sel'], ['ชื่อ', 'text'], ['สกุล', 'text'], ['เพศ', 'sel', ['ชาย', 'หญิง']], ['วันเกิด', 'date'], ['ปีเกิด', 'num', 'ใส่เฉพาะเมื่อไม่รู้วันเกิด (พ.ศ.)'],
+  ['สถานภาพสมรส', 'sel'], ['เบอร์โทร', 'tel'],
+  ['ที่อยู่'], ['บ้านเลขที่', 'text'], ['หมู่', 'sel'], ['ตำบล', 'sel'], ['รพ.สต.', 'sel'], ['ลักษณะการอยู่อาศัย', 'sel'], ['พิกัด', 'text', 'เช่น 14.857311, 99.965704 (ระบบเติมให้จากการเช็คอินครั้งแรก)'],
+  ['สถานะ'], ['ประเภท', 'multi'], ['ประเภทความพิการ', 'sel'], ['สถานะการดูแล', 'sel', ['', 'ได้รับการดูแล', 'สิ้นสุดการดูแล']], ['สถานะชีวิต', 'sel', ['มีชีวิตอยู่', 'เสียชีวิต']], ['วันที่เสียชีวิต', 'date'], ['สาเหตุการเสียชีวิต', 'text'],
+  ['กลุ่ม TAI', 'sel'], ['สิทธิ์การรักษา', 'sel'], ['ปีที่เข้าร่วม', 'num', 'พ.ศ.'],
+  ['สุขภาพ'], ['โรคประจำตัว', 'multi'], ['แพ้ยา/อาหาร', 'text'], ['ข้อควรระวัง', 'area'], ['ปัญหา/ความต้องการ', 'area'], ['ไซซ์ผ้าอ้อม', 'sel'],
+  ['ญาติ'], ['ญาติผู้ดูแล', 'text'], ['เบอร์ญาติ', 'tel'], ['หมายเหตุ', 'area']
+];
+function vEdit(id) {
+  var isNew = !id;
+  var load = isNew ? Promise.resolve({ raw: { 'รพ.สต.': S.me.unit || '', 'หมู่': S.me.role === 'osm' ? (S.me.moos[0] || '') : '', 'สถานะชีวิต': 'มีชีวิตอยู่' } }) : call('person', { id: id });
+  $('main').innerHTML = '<p><button class="btn ghost sm" onclick="back()">‹ กลับ</button></p><p class="center"><span class="spin"></span></p>';
+  load.then(function (d) { drawEdit(id, d.raw); }, function (e) { $('main').innerHTML = '<p><button class="btn ghost sm" onclick="back()">‹ กลับ</button></p><div class="errbox">' + h(e.net ? 'แก้ไขทะเบียนต้องมีสัญญาณอินเทอร์เน็ต' : e.msg) + '</div>'; });
+}
+function drawEdit(id, raw) {
+  var o = S.data.options || {};
+  var html = '<p><button class="btn ghost sm" onclick="back()">‹ กลับ</button></p><h2>' + (id ? 'แก้ไขข้อมูล' : 'เพิ่มบุคคล') + '</h2><div class="card">';
+  EDIT_FIELDS.forEach(function (f) {
+    var k = f[0], v = raw[k] || '', type = f[1];
+    if (!type) { html += '<h3>' + k + '</h3>'; return; }
+    var lab = '<label class="f">' + k + (f[2] && typeof f[2] === 'string' && f[2] !== 'idc' ? ' <span class="note">(' + f[2] + ')</span>' : '') + '</label>';
+    var nm = 'ef-' + EDIT_FIELDS.indexOf(f);
+    if (type === 'sel') { var list = Array.isArray(f[2]) ? f[2] : [''].concat(o[k] || []); if (v && list.indexOf(v) < 0) list = list.concat([v]); html += lab + '<select class="i" id="' + nm + '">' + list.map(function (x) { return '<option ' + (x === v ? 'selected' : '') + '>' + h(x) + '</option>'; }).join('') + '</select>'; }
+    else if (type === 'multi') { var cur = String(v).split(/\s*,\s*/).filter(Boolean), all = (o[k] || []).slice(); cur.forEach(function (x) { if (all.indexOf(x) < 0) all.push(x); }); html += lab + '<div class="chips" id="' + nm + '">' + all.map(function (x) { return '<button type="button" class="' + (cur.indexOf(x) >= 0 ? 'on' : '') + '" onclick="this.classList.toggle(\'on\')">' + h(x) + '</button>'; }).join('') + '</div>'; }
+    else if (type === 'area') html += lab + '<textarea class="i" id="' + nm + '">' + h(v) + '</textarea>';
+    else html += lab + '<input class="i" id="' + nm + '" type="' + (type === 'date' ? 'date' : 'text') + '" ' + (type === 'num' ? 'inputmode="numeric"' : type === 'tel' ? 'inputmode="tel"' : f[2] === 'idc' ? 'inputmode="numeric"' : '') + ' value="' + h(v) + '">' + (f[2] === 'idc' ? '<div id="idchk" class="note"></div>' : '');
+  });
+  if (!id) html += '<label style="display:block;margin-top:10px"><input type="checkbox" id="noid"> ไม่มีเลขบัตรประชาชน</label>';
+  html += '<div id="eerr"></div><button class="btn block" style="margin-top:14px" id="esave">บันทึก</button></div>';
+  if (S.me.role === 'osm') html += '<p class="note">ข้อมูลที่ อสม. เพิ่ม จะขึ้นป้าย "รอ CM ยืนยัน" จนกว่า CM จะตรวจ</p>';
+  $('main').innerHTML = html;
+  var idIn = $('ef-' + EDIT_FIELDS.findIndex(function (f) { return f[2] === 'idc'; }));
+  if (idIn) idIn.oninput = function () {
+    var v = idIn.value.replace(/\D/g, ''), el = $('idchk');
+    if (v.length < 13) { el.innerHTML = v.length ? 'ใส่แล้ว ' + v.length + '/13 หลัก' : ''; return; }
+    if (!idOk(v)) { el.innerHTML = '<span style="color:var(--bad)">❌ เลขบัตรไม่ถูกต้อง ตรวจอีกครั้ง</span>'; return; }
+    el.innerHTML = '✅ เลขบัตรถูกต้อง กำลังตรวจซ้ำ...';
+    call('checkId', { idc: v, except: id || '' }).then(function (r) { el.innerHTML = r.dup ? '<span style="color:var(--bad)">⚠️ มีในทะเบียนแล้ว: ' + h(r.dup.name) + ' หมู่ ' + h(r.dup.moo) + '</span>' : '✅ เลขบัตรถูกต้อง ไม่ซ้ำ'; }, function () { el.innerHTML = '✅ เลขบัตรถูกต้อง'; });
+  };
+  $('esave').onclick = function () { saveEdit(id, false); };
+}
+function idOk(v) { if (!/^\d{13}$/.test(v)) return false; var s = 0; for (var i = 0; i < 12; i++) s += +v[i] * (13 - i); return (11 - s % 11) % 10 === +v[12]; }
+function saveEdit(id, force) {
+  var data = {};
+  EDIT_FIELDS.forEach(function (f, i) {
+    if (!f[1]) return; var el = $('ef-' + i); if (!el) return;
+    data[f[0]] = f[1] === 'multi' ? [].map.call(el.querySelectorAll('button.on'), function (b) { return b.textContent; }).join(', ') : el.value.trim();
+  });
+  var b = $('esave'); busy(b, true, 'กำลังบันทึก');
+  call('savePerson', { id: id, data: data, noId: $('noid') && $('noid').checked, force: force }).then(function (r) {
+    toast('บันทึกแล้ว'); return refreshBoot(true).then(function () { S.stack.pop(); if (!id) S.stack.pop(); openPerson(r.id); });
+  }, function (e) {
+    busy(b, false);
+    $('eerr').innerHTML = '<div class="errbox">' + h(e.net ? 'บันทึกไม่ได้ ไม่มีสัญญาณอินเทอร์เน็ต' : e.msg) + '</div>' + (e.code === 'SAME_NAME' ? '<button class="btn sec block" onclick="saveEdit(' + (id ? '\'' + id + '\'' : 'null') + ',true)">เป็นคนละคน บันทึกต่อ</button>' : '');
+  });
+}
+
+/* ================== ฟอร์มเยี่ยมบ้าน (ทำงานออฟไลน์ได้) ================== */
+var V = null;
+function startVisit(pid) {
+  var p = person(pid);
+  if (!p) return toast('ไม่พบข้อมูลในเครื่อง');
+  DB.get('draft:' + S.me.id + ':' + pid).then(function (dr) {
+    if (dr && dr.date >= addDays(today(), -1)) { V = dr; V.resumed = true; }
+    else {
+      var lv = p.lastV || {};
+      V = { pid: pid, cid: uid(), date: today(), tin: nowHM(), w: lv.w || '', h: lv.h || '', sys: '', dia: '', pulse: '', rr: '', temp: '', dtx: '',
+        adl: (lv.adl || []).slice(), prevAdl: (lv.adl || []).slice(), prevSum: lv.sum, prob: [], act: [], eval: '', evalAuto: true, next: '', nextAuto: true, note: '', photo: '', sig: '', lat: '', lng: '', acc: '' };
+      if (V.adl.length !== 10 || V.adl.some(function (x) { return x === null || x === ''; })) { V.adl = []; V.prevAdl = []; }
+    }
+    push(vVisit);
+  });
+}
+function saveDraft() { if (V) DB.set('draft:' + S.me.id + ':' + V.pid, V); }
+function vVisit() {
+  var p = person(V.pid), o = S.data.options || {}, d = p.d || {};
+  var html = '<p><button class="btn ghost sm" onclick="leaveVisit()">‹ กลับ</button></p>' +
+    '<h2 style="margin-bottom:2px">บันทึกเยี่ยมบ้าน</h2><div class="muted">' + h(p.name) + ' · หมู่ ' + h(p.moo) + ' ' + grpTag(p.grp) + '</div>' +
+    (V.resumed ? '<div class="okbox">เปิดร่างที่กรอกค้างไว้ต่อ</div>' : '') +
+    (d.caution ? '<div class="warnbox">⚠️ ข้อควรระวัง: ' + h(d.caution) + '</div>' : '') +
+    '<div class="sum" id="vsum"></div>' +
+    '<div class="card"><h3 style="margin-top:0">📍 เช็คอิน</h3><div id="gps"></div>' +
+    '<div class="grid3"><div><label class="f">วันที่</label><input class="i" type="date" id="v-date" value="' + h(V.date) + '" max="' + today() + '"></div><div><label class="f">เวลาเข้า</label><input class="i" type="time" id="v-tin" value="' + h(V.tin) + '"></div><div><label class="f">ครั้งก่อน</label><div style="padding-top:10px">' + (p.lastDate ? fd(p.lastDate) : '-') + '</div></div></div></div>' +
+    '<div class="card"><h3 style="margin-top:0">❤️ สัญญาณชีพ</h3><div class="grid3">' +
+    num('sys', 'ความดันบน') + num('dia', 'ความดันล่าง') + num('pulse', 'ชีพจร/นาที') + num('rr', 'หายใจ/นาที') + num('temp', 'อุณหภูมิ °C', 'decimal') + num('dtx', 'น้ำตาลปลายนิ้ว') +
+    num('w', 'น้ำหนัก กก.', 'decimal') + num('h', 'ส่วนสูง ซม.', 'decimal') + '<div><label class="f">BMI</label><div id="bmi" style="padding-top:10px">-</div></div></div><div id="vitwarn"></div></div>' +
+    '<div class="card"><h3 style="margin-top:0">🧍 ADL (Barthel 10 ข้อ)</h3>' + (V.prevAdl.length ? '<div class="note">เลือกไว้ตามครั้งก่อน (กรอบเส้นประ) แตะเพื่อเปลี่ยนเฉพาะข้อที่ต่างไป</div>' : '') +
+    '<div id="adlbox"></div><label style="display:block;margin-top:8px"><input type="checkbox" id="noadl" ' + (V.adl.length ? '' : 'checked') + '> ไม่ได้ประเมิน ADL ครั้งนี้</label></div>' +
+    '<div class="card"><h3 style="margin-top:0">🩺 ปัญหาที่พบ</h3><div class="chips" id="prob"></div><input class="i" id="probx" placeholder="ปัญหาอื่น ๆ (พิมพ์เพิ่ม)" style="margin-top:8px">' +
+    '<h3>🤲 กิจกรรมการดูแล</h3><div class="chips" id="act"></div><input class="i" id="actx" placeholder="กิจกรรมอื่น ๆ (พิมพ์เพิ่ม)" style="margin-top:8px"></div>' +
+    '<div class="card"><h3 style="margin-top:0">📋 ผลประเมินหลังให้การดูแล</h3><div class="chips" id="eval"></div><div class="note" id="evalnote"></div>' +
+    '<label class="f">นัดเยี่ยมครั้งถัดไป</label><input class="i" type="date" id="v-next"><div class="note" id="nextnote"></div>' +
+    '<label class="f">หมายเหตุ</label><textarea class="i" id="v-note">' + h(V.note) + '</textarea></div>' +
+    '<div class="card"><h3 style="margin-top:0">📷 รูปถ่าย</h3><input type="file" accept="image/*" capture="environment" id="v-photo" class="hide"><button class="btn ghost" onclick="$(\'v-photo\').click()">ถ่ายรูป / เลือกรูป</button><div class="photo" id="phprev"></div>' +
+    '<h3>✍️ ลายเซ็นผู้รับบริการ/ญาติ</h3><canvas class="sig" id="sig"></canvas><div class="row" style="margin-top:6px"><span class="note">เซ็นในกรอบ</span><button class="btn ghost sm" style="flex:0 0 auto" onclick="clearSig()">ล้าง</button></div></div>' +
+    '<div id="verr"></div><button class="btn block" id="vsave" style="font-size:19px;padding:14px">💾 บันทึก</button>' +
+    '<p class="note center">บันทึกได้แม้ไม่มีสัญญาณ ข้อมูลจะเก็บในเครื่องแล้วส่งให้เอง</p>';
+  $('main').innerHTML = html;
+  ['sys', 'dia', 'pulse', 'rr', 'temp', 'dtx', 'w', 'h'].forEach(function (k) { $('v-' + k).oninput = function () { V[k] = this.value.trim(); vitals(); saveDraft(); }; });
+  $('v-date').onchange = function () { V.date = this.value; if (V.nextAuto) V.next = ''; drawSum(); saveDraft(); };
+  $('v-tin').onchange = function () { V.tin = this.value; saveDraft(); };
+  $('v-note').oninput = function () { V.note = this.value; saveDraft(); };
+  $('v-next').onchange = function () { V.next = this.value; V.nextAuto = false; drawSum(); saveDraft(); };
+  $('noadl').onchange = function () { V.adl = this.checked ? [] : (V.prevAdl.length ? V.prevAdl.slice() : [null, null, null, null, null, null, null, null, null, null]); drawAdl(); drawSum(); saveDraft(); };
+  $('v-photo').onchange = function () { if (this.files[0]) shrink(this.files[0], 1280, 0.7, function (u) { V.photo = u; $('phprev').innerHTML = '<img src="' + u + '">'; saveDraft(); }); };
+  if (V.photo) $('phprev').innerHTML = '<img src="' + V.photo + '">';
+  chips('prob', o['ปัญหาที่พบ'] || [], V.prob, function (val, on) { if (on && val === 'ไม่พบ') V.prob = ['ไม่พบ']; else if (on) V.prob = V.prob.filter(function (x) { return x !== 'ไม่พบ'; }); }, true);
+  chips('act', o['กิจกรรมการดูแล'] || [], V.act);
+  drawAdl(); vitals(); sigPad(); gps(false); drawSum();
+  $('vsave').onclick = saveVisit;
+}
+function num(k, label, mode) { return '<div><label class="f">' + label + '</label><input class="i" id="v-' + k + '" inputmode="' + (mode || 'numeric') + '" value="' + h(V[k]) + '"></div>'; }
+function chips(id, list, arr, hook, redraw) {
+  var all = list.slice(); arr.forEach(function (x) { if (all.indexOf(x) < 0) all.push(x); });
+  var el = $(id);
+  el.innerHTML = all.map(function (x) { return '<button type="button" class="' + (arr.indexOf(x) >= 0 ? 'on' : '') + '">' + h(x) + '</button>'; }).join('');
+  [].forEach.call(el.children, function (b) {
+    b.onclick = function () {
+      var v = b.textContent, i = arr.indexOf(v), on = i < 0;
+      if (on) arr.push(v); else arr.splice(i, 1);
+      if (hook) hook(v, on);
+      var tgt = id === 'prob' ? V.prob : V.act;
+      if (redraw) chips(id, list, tgt, hook, redraw); else b.classList.toggle('on');
+      saveDraft();
+    };
+  });
+}
+function drawAdl() {
+  var box = $('adlbox');
+  if (!V.adl.length) { box.innerHTML = '<p class="muted">ไม่ประเมินครั้งนี้</p>'; return; }
+  box.innerHTML = ADL.map(function (it, i) {
+    var cur = V.adl[i], was = V.prevAdl[i];
+    return '<div class="adl ' + (V.prevAdl.length && cur !== was && cur !== undefined ? 'chg' : '') + '"><div class="q">' + (i + 1) + '. ' + h(it[0]) + '</div><div class="opts">' +
+      it[1].map(function (t, j) { return '<button type="button" data-i="' + i + '" data-j="' + j + '" class="' + (cur === j ? 'on ' : '') + (was === j ? 'was' : '') + '">' + h(t) + '</button>'; }).join('') + '</div></div>';
+  }).join('');
+  [].forEach.call(box.querySelectorAll('button'), function (b) { b.onclick = function () { V.adl[+b.dataset.i] = +b.dataset.j; drawAdl(); drawSum(); saveDraft(); }; });
+}
+function adlSum() { if (V.adl.length !== 10 || V.adl.some(function (x) { return x === undefined || x === null || x === ''; })) return null; return V.adl.reduce(function (a, b) { return a + b; }, 0); }
+function drawSum() {
+  var s = adlSum(), p = person(V.pid), g = s === null ? (p.grp || '') : adlGroup(s);
+  var prev = V.prevSum !== undefined && V.prevSum !== '' ? Number(V.prevSum) : null;
+  var diff = s !== null && prev !== null ? s - prev : null;
+  if (V.evalAuto) V.eval = diff === null ? '' : diff > 0 ? 'ดีขึ้น' : diff < 0 ? 'แย่ลง' : 'เท่าเดิม';
+  if (V.nextAuto || !V.next) { V.next = addDays(V.date, nextDaysFor(g)); V.nextAuto = true; }
+  $('vsum').innerHTML = '<div><b>ADL ' + (s === null ? (V.adl.length ? 'ยังไม่ครบ ' + V.adl.filter(function (x) { return x !== undefined && x !== null; }).length + '/10' : '-') : s + '/20') + '</b> ' + (s !== null ? grpTag(adlGroup(s)) : '') +
+    (diff !== null ? ' <span class="note">' + (diff > 0 ? '▲ +' + diff : diff < 0 ? '▼ ' + diff : '= เท่าเดิม') + ' จากครั้งก่อน</span>' : '') + '</div><div class="note">นัดถัดไป ' + fd(V.next) + '</div>';
+  chips('eval', ['ดีขึ้น', 'เท่าเดิม', 'แย่ลง'], V.eval ? [V.eval] : [], function (v, on) { V.eval = on ? v : ''; V.evalAuto = false; }, false);
+  [].forEach.call($('eval').children, function (b) { b.onclick = function () { V.eval = V.eval === b.textContent ? '' : b.textContent; V.evalAuto = false; drawSum(); saveDraft(); }; });
+  $('evalnote').textContent = V.evalAuto && V.eval ? 'ระบบเลือกให้จากคะแนน ADL เทียบครั้งก่อน แก้ได้ถ้าดูแล้วไม่ตรง' : '';
+  $('v-next').value = V.next; $('v-next').min = addDays(V.date, 1);
+  $('nextnote').textContent = V.nextAuto ? 'ตั้งให้ตามกลุ่ม ' + (g || '-') + ' (' + nextDaysFor(g) + ' วัน) เปลี่ยนได้' : '';
+}
+function vitals() {
+  var w = parseFloat(V.w), hh = parseFloat(V.h), sys = +V.sys, dia = +V.dia, t = parseFloat(V.temp), warn = [];
+  $('bmi').textContent = w > 0 && hh > 0 ? (w / Math.pow(hh / 100, 2)).toFixed(1) : '-';
+  if (sys >= 160 || dia >= 100) warn.push('ความดันสูง ' + sys + '/' + dia + ' ควรแจ้ง CM/รพ.สต.');
+  if ((sys && sys < 90) || (dia && dia < 60)) warn.push('ความดันต่ำ');
+  if (sys && dia && sys <= dia) warn.push('ความดันบนต้องมากกว่าตัวล่าง ตรวจอีกครั้ง');
+  if (t >= 37.5) warn.push('มีไข้');
+  if (t && (t < 34 || t > 42)) warn.push('อุณหภูมิผิดปกติ ตรวจตัวเลข');
+  if (+V.dtx >= 250) warn.push('น้ำตาลสูง');
+  if (+V.dtx && +V.dtx < 70) warn.push('น้ำตาลต่ำ');
+  $('vitwarn').innerHTML = warn.length ? '<div class="warnbox">' + warn.map(h).join('<br>') + '</div>' : '';
+}
+function gps(force) {
+  var el = $('gps'); if (!el) return;
+  var p = person(V.pid);
+  var show = function () {
+    var far = '';
+    if (V.lat && p.geo) { var g = p.geo.split(','); var m = dist(+V.lat, +V.lng, +g[0], +g[1]); far = m > ((S.data && S.data.farM) || 300) ? ' <span style="color:var(--warn)">· ห่างจากบ้าน ' + Math.round(m) + ' ม.</span>' : ' · ตรงกับพิกัดบ้าน ✅'; }
+    el.innerHTML = V.lat ? '<div class="okbox">ได้พิกัดแล้ว (แม่นยำ ±' + Math.round(V.acc) + ' ม.)' + far + ' <button class="btn ghost sm" onclick="gps(true)">อ่านใหม่</button></div>' : '';
+  };
+  if (V.lat && !force) return show();
+  if (!navigator.geolocation) { el.innerHTML = '<div class="warnbox">เครื่องนี้อ่านพิกัดไม่ได้ บันทึกต่อได้ แต่ CM จะเห็นว่าไม่มีพิกัด</div>'; return; }
+  el.innerHTML = '<div class="note"><span class="spin"></span> กำลังอ่านพิกัด GPS (เปิด Location ในมือถือด้วย)</div>';
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    V.lat = pos.coords.latitude.toFixed(6); V.lng = pos.coords.longitude.toFixed(6); V.acc = pos.coords.accuracy; saveDraft(); if ($('gps')) show();
+  }, function (err) {
+    if ($('gps')) $('gps').innerHTML = '<div class="warnbox">อ่านพิกัดไม่ได้ (' + h(err.code === 1 ? 'ไม่ได้อนุญาตตำแหน่ง' : 'สัญญาณ GPS อ่อน') + ') <button class="btn ghost sm" onclick="gps(true)">ลองอีกครั้ง</button></div>';
+  }, { enableHighAccuracy: true, timeout: 25000, maximumAge: 60000 });
+}
+function dist(a, b, c, d) { var R = 6371000, r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r, k = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(y / 2) * Math.sin(y / 2); return 2 * R * Math.asin(Math.sqrt(k)); }
+function shrink(file, max, q, cb) {
+  var rd = new FileReader();
+  rd.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      var s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); cb(c.toDataURL('image/jpeg', q));
+    };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+var SIG = null;
+function sigPad() {
+  var c = $('sig'), r = c.getBoundingClientRect(), ctx = c.getContext('2d');
+  c.width = r.width * 2; c.height = r.height * 2; ctx.scale(2, 2); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.strokeStyle = '#111827';
+  SIG = { c: c, used: false };
+  if (V.sig) { var im = new Image(); im.onload = function () { ctx.drawImage(im, 0, 0, r.width, r.height); }; im.src = V.sig; SIG.used = true; }
+  var drawing = false, last = null;
+  var pt = function (e) { var b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  c.onpointerdown = function (e) { drawing = true; last = pt(e); c.setPointerCapture(e.pointerId); };
+  c.onpointermove = function (e) { if (!drawing) return; var p = pt(e); ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; SIG.used = true; };
+  c.onpointerup = c.onpointercancel = function () { if (drawing) { drawing = false; V.sig = c.toDataURL('image/png'); saveDraft(); } };
+}
+function clearSig() { if (!SIG) return; SIG.c.getContext('2d').clearRect(0, 0, SIG.c.width, SIG.c.height); SIG.used = false; V.sig = ''; saveDraft(); }
+function leaveVisit() {
+  ask('ออกจากฟอร์มนี้? ข้อมูลที่กรอกจะเก็บเป็นร่างไว้ในเครื่อง กลับมาเปิดต่อได้', 'ออก', function () { back(); });
+}
+function saveVisit() {
+  var errs = [], s = adlSum();
+  if (!V.date || V.date > today()) errs.push('วันที่เยี่ยมไม่ถูกต้อง');
+  if (V.adl.length && s === null) errs.push('ADL ยังเลือกไม่ครบ 10 ข้อ (หรือติ๊ก "ไม่ได้ประเมิน")');
+  if (!V.sys && !V.pulse && !V.temp && !V.adl.length && !V.act.length) errs.push('กรุณากรอกอย่างน้อย สัญญาณชีพ หรือ ADL หรือกิจกรรมการดูแล');
+  if (+V.sys && +V.dia && +V.sys <= +V.dia) errs.push('ความดันบนต้องมากกว่าตัวล่าง');
+  if (!V.eval) errs.push('กรุณาเลือกผลประเมินหลังให้การดูแล');
+  if (V.next && V.next <= V.date) errs.push('วันนัดครั้งถัดไปต้องหลังวันที่เยี่ยม');
+  if (errs.length) { $('verr').innerHTML = '<div class="errbox">' + errs.map(h).join('<br>') + '</div>'; return; }
+  var px = $('probx').value.trim(), ax = $('actx').value.trim();
+  var p = person(V.pid);
+  var payload = { cid: V.cid, staffId: S.me.id, pid: V.pid, date: V.date, tin: V.tin, tout: nowHM(), w: V.w, h: V.h, sys: V.sys, dia: V.dia, pulse: V.pulse, rr: V.rr, temp: V.temp, dtx: V.dtx,
+    adl: V.adl.length ? V.adl : null, prob: V.prob.concat(px ? [px] : []), act: V.act.concat(ax ? [ax] : []), eval: V.eval, next: V.next, note: V.note,
+    lat: V.lat, lng: V.lng, acc: V.acc, photo: V.photo, sig: SIG && SIG.used ? V.sig : '' };
+  var local = { date: V.date, tin: V.tin, w: V.w, h: V.h, sys: V.sys, dia: V.dia, pulse: V.pulse, temp: V.temp, adl: V.adl.length ? V.adl.slice() : [], sum: s === null ? '' : s,
+    grp: s === null ? '' : adlGroup(s), prob: payload.prob.join(', '), act: payload.act.join(', '), eval: V.eval, next: V.next, by: S.me.name, status: 'รอส่ง' };
+  var q = { cid: V.cid, staffId: S.me.id, pid: V.pid, pname: p.name, at: new Date().toISOString(), payload: payload, local: local };
+  var b = $('vsave'); busy(b, true, 'กำลังบันทึก');
+  DB.qPut(q).then(function () { return DB.del('draft:' + S.me.id + ':' + V.pid); }).then(loadQueue).then(function () {
+    V = null; S.stack = []; S.tab = S.me.role === 'cg' ? 'today' : S.tab;
+    toast(S.online ? 'บันทึกแล้ว กำลังส่ง...' : 'บันทึกเก็บในเครื่องแล้ว ⏳ จะส่งเมื่อมีสัญญาณ', 3500);
+    render(); syncNow();
+  }, function () { busy(b, false); $('verr').innerHTML = '<div class="errbox">บันทึกลงเครื่องไม่ได้ (พื้นที่เต็มหรือเบราว์เซอร์ไม่อนุญาต)</div>'; });
+}
+
+/* ================== CG: ที่บันทึก ================== */
+function vSent() {
+  var mv = S.data.myVisits || [];
+  $('main').innerHTML = '<h2>รอส่ง (' + S.queue.length + ')</h2>' + (S.queue.length ? S.queue.map(qRow).join('') + '<button class="btn block" onclick="syncNow()">ส่งตอนนี้</button>' : '<div class="card muted center">ไม่มีรายการค้างส่ง ✅</div>') +
+    '<h2>ส่งแล้วล่าสุด</h2>' + (mv.length ? mv.map(function (v) { return '<div class="item" onclick="openPerson(\'' + v.pid + '\')"><div class="m"><b>' + h(v.name) + '</b><small>' + fd(v.date, true) + '</small></div><span class="tag ' + (v.status === 'รอยืนยัน' ? 't-wait' : 't-soc') + '">' + h(v.status === 'รอยืนยัน' ? 'รอ CM ยืนยัน' : 'CM ยืนยันแล้ว') + '</span></div>'; }).join('') : '<div class="card muted center">ยังไม่มี</div>');
+}
+
+/* ================== CM: ติดตาม ================== */
+function vAlerts() {
+  var al = S.data.alerts || [];
+  var groups = [['ค่าแย่ลง', '🔴 ค่าแย่ลง ควรติดตาม'], ['ข้อมูลขัดกัน', '⚠️ ข้อมูลขัดกัน'], ['รอยืนยัน', '🟣 บันทึกเยี่ยมรอยืนยัน'], ['เลยนัดเยี่ยม', '⏰ เลยนัดเยี่ยม']];
+  var html = '<h2>ต้องติดตาม</h2>';
+  if (!al.length) html += '<div class="card center muted">ไม่มีเรื่องต้องติดตาม 👍</div>';
+  groups.forEach(function (g) {
+    var l = al.filter(function (a) { return a.kind === g[0]; });
+    if (!l.length) return;
+    html += '<h3>' + g[1] + ' (' + l.length + ')</h3>';
+    if (g[0] === 'รอยืนยัน') html += '<div class="row" style="margin-bottom:8px"><label><input type="checkbox" id="ckall"> เลือกทั้งหมด</label><button class="btn sm" id="cfm">ยืนยันที่เลือก</button></div>';
+    html += l.slice(0, 150).map(function (a) {
+      return '<div class="item ' + (a.lvl >= 3 ? 'late' : a.lvl >= 1 ? 'due' : '') + '">' + (g[0] === 'รอยืนยัน' ? '<input type="checkbox" class="ck" value="' + h(a.vid) + '" style="flex:0 0 auto;width:22px;height:22px">' : '') +
+        '<div class="m" onclick="openPerson(\'' + a.pid + '\')"><b>' + h(a.name) + '</b><small>' + h(a.msg) + (a.date ? ' · ' + fd(a.date) : '') + '</small></div></div>';
+    }).join('') + (l.length > 150 ? '<p class="note">แสดง 150 รายการแรก</p>' : '');
+  });
+  $('main').innerHTML = html;
+  if ($('ckall')) $('ckall').onchange = function () { var on = this.checked; [].forEach.call(document.querySelectorAll('.ck'), function (c) { c.checked = on; }); };
+  if ($('cfm')) $('cfm').onclick = function () {
+    var ids = [].filter.call(document.querySelectorAll('.ck'), function (c) { return c.checked; }).map(function (c) { return c.value; });
+    if (!ids.length) return toast('ยังไม่ได้เลือกรายการ');
+    var b = this; busy(b, true);
+    call('confirmVisits', { ids: ids }).then(function (n) { toast('ยืนยันแล้ว ' + n + ' รายการ'); refreshBoot(true); }, function (e) { busy(b, false); toast(e.msg); });
+  };
+}
+
+/* ================== ภาพรวม ================== */
+function vStats() {
+  var s = S.data.stats || {};
+  var bars = function (obj, order) {
+    var keys = order || Object.keys(obj).sort(function (a, b) { return (+a || 0) - (+b || 0) || a.localeCompare(b, 'th'); });
+    var max = Math.max.apply(null, keys.map(function (k) { return obj[k] || 0; }).concat([1]));
+    return keys.map(function (k) { return '<div class="bar"><span class="l">' + h(k) + '</span><span class="t"><i style="width:' + Math.round((obj[k] || 0) / max * 100) + '%"></i></span><b>' + (obj[k] || 0) + '</b></div>'; }).join('');
+  };
+  var months = {}; (s.months || []).forEach(function (m) { months[fd(m[0] + '-01').replace(/^1 /, '')] = m[1]; });
+  $('main').innerHTML = '<h2>ภาพรวม</h2><div class="stat"><div class="card"><b>' + (s.total || 0) + '</b>คนในทะเบียน</div><div class="card"><b>' + (s.care || 0) + '</b>ได้รับการดูแล</div><div class="card"><b>' + (s.visitsThisMonth || 0) + '</b>เยี่ยมเดือนนี้</div></div>' +
+    '<h3>กลุ่มตาม ADL</h3><div class="card">' + bars(s.grp || {}, ['ติดเตียง', 'ติดบ้าน', 'ติดสังคม', 'ไม่ระบุ']) + '<p class="note">ไม่ระบุ = ยังไม่เคยประเมิน ADL</p></div>' +
+    '<h3>จำนวนเยี่ยมบ้านรายเดือน</h3><div class="card">' + bars(months, Object.keys(months)) + '</div>' +
+    '<h3>รายหมู่</h3><div class="card">' + bars(s.moo || {}) + '</div>' +
+    (s.unit && Object.keys(s.unit).length > 1 ? '<h3>ราย รพ.สต.</h3><div class="card">' + bars(s.unit) + '</div>' : '') +
+    '<p class="note">เสียชีวิตในทะเบียน ' + (s.dead || 0) + ' คน (ไม่นับรวมด้านบน)</p>';
+}
+
+/* ================== ผู้ดูแลระบบ: ผู้ใช้ ================== */
+function vStaff() {
+  $('main').innerHTML = '<h2>ผู้ใช้ระบบ</h2><p class="center"><span class="spin"></span></p>';
+  call('staffList').then(function (l) {
+    S.staffAll = l;
+    var draw = function () {
+      var q = ($('sq') && $('sq').value || '').trim(), r = $('sr') ? $('sr').value : '';
+      var list = l.filter(function (s) { return (!q || (s.first + s.last + s.phone).indexOf(q) >= 0) && (!r || s.role === r); });
+      $('slist').innerHTML = '<p class="note">' + list.length + ' คน</p>' + list.map(function (s) {
+        return '<div class="item ' + (s.status === 'ปิดใช้งาน' ? '' : s.hasPin && !s.tempPin ? 'ok' : 'due') + '" onclick="staffForm(\'' + s.id + '\')"><div class="m"><b>' + h((s.pre || '') + s.first + ' ' + s.last) + '</b><small>' +
+          h(({ admin: 'ผู้ดูแลระบบ', cm: 'CM', cg: 'CG', osm: 'อสม.', exec: 'ผู้บริหาร' })[s.role] || s.role) + ' · ' + h(s.phone || 'ไม่มีเบอร์') + (s.unit ? ' · ' + h(s.unit) : '') + (s.moos ? ' · หมู่ ' + h(s.moos) : '') + '</small>' +
+          '<small>' + (s.status === 'ปิดใช้งาน' ? '⛔ ปิดใช้งาน' : s.tempPin ? '🔑 ยังไม่ได้ตั้ง PIN เอง (PIN ชั่วคราว ' + h(s.tempPin) + ')' : '✅ ใช้งาน' + (s.lastLogin ? ' · เข้าล่าสุด ' + h(s.lastLogin.slice(0, 10)) : '')) + '</small></div></div>';
+      }).join('');
+    };
+    $('main').innerHTML = '<h2>ผู้ใช้ระบบ</h2><div class="row"><input class="i" id="sq" placeholder="🔍 ชื่อ / เบอร์"><select class="i" id="sr" style="flex:0 0 120px"><option value="">ทุกบทบาท</option><option value="cg">CG</option><option value="cm">CM</option><option value="osm">อสม.</option><option value="admin">ผู้ดูแลระบบ</option><option value="exec">ผู้บริหาร</option></select></div>' +
+      '<button class="btn sec block" style="margin:10px 0" onclick="staffForm(null)">＋ เพิ่มผู้ใช้</button>' +
+      '<div class="note">PIN ชั่วคราวแสดงเฉพาะผู้ดูแลระบบ ให้แจ้งทีละคน เมื่อผู้ใช้ตั้ง PIN เองแล้ว PIN ชั่วคราวจะหายไป</div><div id="slist"></div>';
+    $('sq').oninput = draw; $('sr').onchange = draw; draw();
+  }, function (e) { $('main').innerHTML = '<div class="errbox">' + h(e.msg) + '</div>'; });
+}
+function staffForm(id) {
+  var s = id ? (S.staffAll || []).find(function (x) { return x.id === id; }) : { role: 'cg', unit: S.me.unit || '', status: 'ใช้งาน' };
+  var o = S.data.options || {};
+  var opt = function (list, v) { return list.map(function (x) { var val = Array.isArray(x) ? x[0] : x, lab = Array.isArray(x) ? x[1] : x; return '<option value="' + h(val) + '" ' + (val === v ? 'selected' : '') + '>' + h(lab) + '</option>'; }).join(''); };
+  modal('<h3 style="margin-top:0">' + (id ? 'แก้ไขผู้ใช้' : 'เพิ่มผู้ใช้') + '</h3>' +
+    '<div class="grid3"><div><label class="f">คำนำหน้า</label><select class="i" id="s-pre">' + opt([''].concat(o['คำนำหน้า'] || []), s.pre || '') + '</select></div><div><label class="f">ชื่อ</label><input class="i" id="s-first" value="' + h(s.first || '') + '"></div><div><label class="f">สกุล</label><input class="i" id="s-last" value="' + h(s.last || '') + '"></div></div>' +
+    '<label class="f">เบอร์โทร (ใช้เข้าระบบ)</label><input class="i" id="s-phone" inputmode="tel" value="' + h(s.phone || '') + '">' +
+    '<div class="grid2"><div><label class="f">บทบาท</label><select class="i" id="s-role">' + opt([['cg', 'CG'], ['cm', 'CM'], ['osm', 'อสม.'], ['admin', 'ผู้ดูแลระบบ'], ['exec', 'ผู้บริหาร']], s.role) + '</select></div>' +
+    '<div><label class="f">รพ.สต. (ว่าง = ทุกแห่ง)</label><select class="i" id="s-unit">' + opt([''].concat(o['รพ.สต.'] || []), s.unit || '') + '</select></div></div>' +
+    '<div class="grid2"><div><label class="f">หมู่ที่ดูแล (อสม.) เช่น 1,2</label><input class="i" id="s-moos" value="' + h(s.moos || '') + '"></div><div><label class="f">เลขใบประกอบ (CG)</label><input class="i" id="s-lic" value="' + h(s.lic || '') + '"></div></div>' +
+    '<label class="f">สถานะ</label><select class="i" id="s-status">' + opt(['ใช้งาน', 'ปิดใช้งาน'], s.status) + '</select><div id="serr"></div>' +
+    '<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="closeModal()">ปิด</button><button class="btn" id="ssave">บันทึก</button></div>' +
+    (id ? '<button class="btn sec block" style="margin-top:8px" id="spin">🔑 ตั้ง PIN ชั่วคราวใหม่</button>' : ''));
+  $('ssave').onclick = function () {
+    var b = this; busy(b, true);
+    var d = { id: id }; ['pre', 'first', 'last', 'phone', 'role', 'unit', 'moos', 'lic', 'status'].forEach(function (k) { d[k] = $('s-' + k).value.trim(); });
+    call('saveStaff', d).then(function (r) {
+      closeModal(); if (r.tempPin) modal('<h3 style="margin-top:0">เพิ่มผู้ใช้แล้ว</h3><p>แจ้งผู้ใช้ให้เข้าระบบด้วย<br>เบอร์ <b>' + h(d.phone) + '</b><br>PIN ชั่วคราว <b style="font-size:26px;letter-spacing:3px">' + h(r.tempPin) + '</b></p><p class="note">เข้าครั้งแรกระบบจะให้ตั้ง PIN ของตัวเอง</p><button class="btn block" onclick="closeModal()">ปิด</button>');
+      else toast('บันทึกแล้ว');
+      vStaff(); refreshBoot(true);
+    }, function (e) { busy(b, false); $('serr').innerHTML = '<div class="errbox">' + h(e.msg) + '</div>'; });
+  };
+  if ($('spin')) $('spin').onclick = function () {
+    ask('ตั้ง PIN ชั่วคราวใหม่ให้ ' + h(s.first) + '? PIN เดิมจะใช้ไม่ได้ทันที', 'ตั้งใหม่', function () {
+      call('resetPin', { id: id }).then(function (r) { modal('<p>PIN ชั่วคราวใหม่ของ ' + h(s.first) + '</p><p style="font-size:28px;letter-spacing:3px;text-align:center"><b>' + h(r.tempPin) + '</b></p><button class="btn block" onclick="closeModal()">ปิด</button>'); vStaff(); }, function (e) { toast(e.msg); });
+    });
+  };
+}
+
+/* ================== ผู้ดูแลระบบ: ย้ายข้อมูล ================== */
+var SUM_LABEL = { staffNew: 'บุคลากรใหม่', staffOff: '  ในนั้นนำเข้าแบบปิดใช้งาน (ไม่มีเบอร์/เบอร์ซ้ำ)', personsSrc: 'แถวในทะเบียนเดิม', personsNew: 'คนที่จะเพิ่ม', personsMerged: 'แถวซ้ำที่รวมเป็นคนเดียว',
+  personsSkip: 'มีในระบบใหม่แล้ว (ข้าม)', noId: 'ไม่มีเลขบัตร', badId: 'เลขบัตรผิด', teamNew: 'การมอบหมายผู้ดูแล', teamUnmatched: 'ชื่อผู้ดูแลที่หาไม่เจอ',
+  visitsSrc: 'บันทึกเยี่ยมเดิม', visitsNew: 'บันทึกเยี่ยมที่จะเพิ่ม', visitsSkip: 'มีแล้ว (ข้าม)', visitsNoPerson: 'หาคนไม่เจอ (ไม่นำเข้า)',
+  dateFixed: 'วันที่ปี 3109+ ที่แก้', adlSumFixed: 'ผลรวม ADL ที่คำนวณใหม่', houseNoFixed: 'บ้านเลขที่ที่กลายเป็นวันที่ (แก้กลับ)', deadClosed: 'เสียชีวิตแต่ยังดูแล (ปิดสถานะ)', ageFromYear: 'ประมาณปีเกิดจากอายุ' };
+function vMigrate() {
+  $('main').innerHTML = '<h2>ย้ายข้อมูลจาก AppSheet</h2><div class="card"><p>อ่านจากชีต AppSheet เดิม (ไม่แก้ไฟล์เดิม) ตั้ง ID ชีตเดิมได้ที่ชีต "ตั้งค่า"</p>' +
+    '<ol class="note" style="padding-left:20px"><li>กด <b>ทดลอง</b> ก่อน ระบบจะไม่เพิ่มข้อมูล แต่เขียนรายการที่ต้องตรวจลงชีต "รายงานย้ายข้อมูล"</li><li>ให้ CM ดูรายงาน แล้วกด <b>ย้ายจริง</b></li><li>ช่วงที่ยังใช้ AppSheet คู่กัน กด <b>ย้ายจริง</b> ซ้ำได้ ระบบเพิ่มเฉพาะรายการใหม่ ไม่ซ้ำของเดิม</li></ol>' +
+    '<div class="row"><button class="btn sec" id="mdry">🔍 ทดลอง</button><button class="btn" id="mrun">📦 ย้ายจริง</button></div><div id="mres"></div></div>';
+  var run = function (mode, btn) {
+    busy(btn, true, 'กำลังอ่านข้อมูล (อาจใช้ 1-3 นาที)');
+    call('migrate', { mode: mode }).then(function (r) {
+      busy(btn, false);
+      $('mres').innerHTML = '<div class="' + (r.dry ? 'warnbox' : 'okbox') + '">' + (r.dry ? 'ผลทดลอง (ยังไม่ได้เพิ่มข้อมูล)' : 'ย้ายข้อมูลแล้ว') + '</div><div class="kv">' +
+        Object.keys(SUM_LABEL).map(function (k) { return '<div>' + h(SUM_LABEL[k]) + '</div><div><b>' + (r.summary[k] || 0) + '</b></div>'; }).join('') + '</div>' +
+        '<p class="note">รายการที่ต้องตรวจ ' + r.reportRows + ' แถว ในชีต "รายงานย้ายข้อมูล"</p>';
+      if (!r.dry) refreshBoot(true);
+    }, function (e) { busy(btn, false); $('mres').innerHTML = '<div class="errbox">' + h(e.msg) + '</div>'; });
+  };
+  $('mdry').onclick = function () { run('dry', this); };
+  $('mrun').onclick = function () { var b = this; ask('ย้ายข้อมูลจริง? (เพิ่มเฉพาะรายการที่ยังไม่มี)', 'ย้ายจริง', function () { run('run', b); }); };
+}
+
+start();
+</script>
+</body>
+</html>
