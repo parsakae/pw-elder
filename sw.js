@@ -1,5 +1,5 @@
 /* เก็บหน้าแอปไว้ในเครื่อง ให้เปิดได้แม้ไม่มีเน็ต (ไม่เก็บข้อมูลคน ข้อมูลอยู่ใน IndexedDB ของแอป) */
-const CACHE = 'pw-elder-1.2.0-2d312e35';
+const CACHE = 'pw-elder-1.2.0-b0b21a7e';
 const FILES = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
